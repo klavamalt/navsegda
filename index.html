@@ -3078,9 +3078,10 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 .fields :is(input, textarea, select):focus {outline:2px solid #a34400;outline-offset:2px}
 
 @media (prefers-reduced-motion:no-preference) and (min-width:900px) {
+  #desktop-process.paws-visible {--paw-rest:0}
   #desktop-process :is([data-layer="442:5420"], [data-layer="442:5415"]) {transition:transform 2s cubic-bezier(.35,0,.35,1)}
-  #desktop-process [data-layer="442:5420"] {transform:translateX(calc(-100% * var(--paw-rest,0)))}
-  #desktop-process [data-layer="442:5415"] {transform:translateX(calc(100% * var(--paw-rest,0)))}
+  #desktop-process [data-layer="442:5420"] {transform:translateX(calc(-100% * var(--paw-rest,1)))}
+  #desktop-process [data-layer="442:5415"] {transform:translateX(calc(100% * var(--paw-rest,1)))}
   #desktop-process [data-name^="Карточка /"] {
     transform:translateY(var(--letter-offset,0px));
     clip-path:inset(-2px -2px var(--letter-offset,0px));
@@ -4925,6 +4926,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 // Reveal the letters behind the envelope flap as the reader scrolls.
 const envelope = document.querySelector('#desktop-process');
+const envelopePaw = envelope.querySelector('[data-layer="442:5420"]');
 const letters = Array.from(envelope.querySelectorAll('[data-name^="Карточка /"]'));
 const envelopeMotion = matchMedia('(min-width:900px) and (prefers-reduced-motion:no-preference)');
 let envelopeFrame = 0;
@@ -4937,7 +4939,13 @@ function drawEnvelope() {
   if (!envelopeMotion.matches) return;
   const rect = envelope.getBoundingClientRect();
   const visibleDepth = (innerHeight - rect.top) / rect.height;
-  envelope.style.setProperty('--paw-rest', remaining(visibleDepth, .64, .99));
+  const paw = envelopePaw.getBoundingClientRect();
+  // Start the entrance when the paws themselves are in view.
+  if (paw.top + paw.height * .55 <= innerHeight * .88 && paw.bottom > 0) {
+    envelope.classList.add('paws-visible');
+  } else if (paw.top >= innerHeight || paw.bottom <= 0) {
+    envelope.classList.remove('paws-visible');
+  }
   letters.forEach((letter, index) => {
     const delay = index * .055;
     const distance = remaining(visibleDepth, .32 + delay, .74 + delay);
