@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="ru"><head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="not all" id="menu-theme">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Навсегда — партнёрам фонда</title>
 <link rel="icon" type="image/x-icon" sizes="256x256" href="./favicon.ico">
@@ -2950,11 +2951,12 @@ dialog .menu {width:auto}
 .menu [data-layer="442:6172"] {left:50%;transform:translateX(-50%)}
 #menu-open {display:grid;place-items:center;padding:0;color:#222127}
 #menu-open svg {display:block;width:calc(24px / var(--mobile-scale,1));height:auto}
-dialog::backdrop {background:#22212780}
+dialog::backdrop {background:white}
 body:has(dialog[open]) {overflow:hidden}
 [data-name="Главный экран"] {overflow:clip}
 a,button:not(:disabled),select,input[type="checkbox"] {cursor:pointer}
 :focus-visible {outline:3px solid #2a65c8;outline-offset:2px}
+.menu [data-layer="448:1598"]:focus-visible {outline:none;text-decoration:underline;text-underline-offset:3px}
 a:hover,button:not(:disabled):hover {filter:brightness(.94)}
 img {pointer-events:none}
 [data-name^="Маскот"],[data-name^="Иллюстрация"],[data-name="Фон"],[data-name="Главный экран / Маскоты"] {pointer-events:none}
@@ -4993,7 +4995,12 @@ new ResizeObserver(([entry]) => {
 }).observe(mobileIntro);
 fitLayout();
 window.addEventListener('resize', fitLayout);
-document.querySelector('#menu-open').addEventListener('click', () => dialog.showModal());
+const menuTheme = document.querySelector('#menu-theme');
+document.querySelector('#menu-open').addEventListener('click', () => {
+  dialog.showModal();
+  menuTheme.media = 'all';
+});
+dialog.addEventListener('close', () => { menuTheme.media = 'not all'; });
 document.querySelector('#menu-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target === dialog || event.target.closest('a')) dialog.close();
