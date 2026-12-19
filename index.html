@@ -2940,6 +2940,7 @@ body {margin:0;color:#222127;background:white;font-family:"Helvetica Neue",Arial
 .desktop {width:1440px;zoom:var(--desktop-scale,1)}
 .mobile,.menu {width:390px;zoom:var(--mobile-scale,1)}
 .mobile {display:none}
+.mobile.layout > section + section {margin-block-start:calc(16px / var(--mobile-scale,1))}
 @media(max-width:899px){.desktop{display:none}.mobile{display:block}}
 dialog {position:fixed;inset:0 0 auto;margin:0 auto;border:0;padding:0;max-height:100dvh;max-width:100vw;overflow:auto;background:white}
 dialog::backdrop {background:#22212780}
