@@ -3063,31 +3063,6 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 .desktop .subscription .consent input {width:20px;height:20px}
 .consent a {text-decoration-thickness:1px;text-underline-offset:3px}
 
-@media (hover:hover) and (pointer:fine) {
-  .paw-trail {
-    position:absolute;z-index:1;top:10px;left:24px;
-    display:flex;align-items:center;gap:6px;height:18px;
-    pointer-events:none;color:#008050;
-  }
-  .paw-trail i {
-    display:block;width:13px;height:13px;opacity:0;
-    transform:rotate(56deg);
-    background:
-      radial-gradient(ellipse at 50% 67%,currentColor 0 25%,transparent 28%),
-      radial-gradient(ellipse at 17% 38%,currentColor 0 10%,transparent 13%),
-      radial-gradient(ellipse at 40% 20%,currentColor 0 12%,transparent 15%),
-      radial-gradient(ellipse at 66% 20%,currentColor 0 12%,transparent 15%),
-      radial-gradient(ellipse at 86% 40%,currentColor 0 10%,transparent 13%);
-  }
-  .paw-trail i:nth-child(2) {transform:translateY(-3px) rotate(75deg)}
-  .paw-trail i:nth-child(3) {transform:translateY(1px) rotate(58deg)}
-  [data-name^="Карточка /"]:hover > .paw-trail i {opacity:.8}
-  @media (prefers-reduced-motion:no-preference) {
-    .paw-trail i {transition:opacity .15s}
-    [data-name^="Карточка /"]:hover > .paw-trail i:nth-child(2) {transition-delay:90ms}
-    [data-name^="Карточка /"]:hover > .paw-trail i:nth-child(3) {transition-delay:180ms}
-  }
-}
 
 /* Высота заголовка и описания зависит от выбранного формата. */
 .format-title, .format-copy {height:auto;width:100%}
@@ -4611,13 +4586,6 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   }
 }
 
-for (const card of document.querySelectorAll('#desktop-needs [data-name^="Карточка /"], #desktop-help [data-name^="Карточка /"]')) {
-  const trail = document.createElement('span');
-  trail.className = 'paw-trail';
-  trail.setAttribute('aria-hidden', 'true');
-  for (let step = 0; step < 3; step++) trail.append(document.createElement('i'));
-  card.append(trail);
-}
 
 // Reveal the letters behind the envelope flap as the reader scrolls.
 const envelope = document.querySelector('#desktop-process');
