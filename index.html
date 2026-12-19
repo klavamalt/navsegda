@@ -3168,6 +3168,44 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
     to {opacity:0;translate:4px -13px}
   }
 }
+
+.cat-eyes {display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .cat-eyes {display:block;position:absolute;inset:0;pointer-events:none;color:#fe7100}
+  .cat-eyes.outline {color:#009458;clip-path:inset(0 0 calc(100% - var(--cat-edge,100%)) 0)}
+  .cat-outline ~ .cat-eyes.solid {clip-path:inset(var(--cat-edge,100%) 0 0 0)}
+  .cat-eyes i {
+    position:absolute;top:44.7%;left:15.6%;width:30.2%;height:18.6%;
+    background:white;clip-path:ellipse(50% 50%);
+  }
+  .cat-eyes i + i {left:54.6%}
+  .cat-eyes i::after {
+    content:"";position:absolute;left:36%;width:28%;height:100%;
+    background:currentColor;border-radius:50%;
+    translate:var(--look-x,0%) var(--look-y,0%);
+    transition:translate .17s ease-out;
+  }
+}
+#desktop-process [data-name^="Конверт /"] {pointer-events:none}
+#desktop-process :is([data-layer="442:5344"],[data-layer="442:5375"],[data-layer="442:5392"]),
+#mobile-process [data-name^="Mobile / Карточка преимуществ"]::after {
+  transform-origin:50% 50%;pointer-events:none;
+}
+#mobile-process [data-name^="Mobile / Карточка преимуществ"]::after {
+  content:"";position:absolute;right:0;top:0;width:21px;height:21px;
+  background:#fe7100;clip-path:polygon(0 0,100% 100%,0 100%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  #desktop-process :is([data-layer="442:5344"],[data-layer="442:5375"],[data-layer="442:5392"]),
+  #mobile-process [data-name^="Mobile / Карточка преимуществ"]::after {
+    transition:transform .32s ease-out, filter .32s ease-out;
+  }
+  #desktop-process [data-name^="Карточка /"]:is(:hover,:focus-within,:active) > :is([data-layer="442:5344"],[data-layer="442:5375"],[data-layer="442:5392"]),
+  #mobile-process [data-name^="Mobile / Карточка преимуществ"]:is(:active,.paper-folded)::after {
+    transform:perspective(250px) rotate3d(1,1,0,-48deg);
+    filter:brightness(1.15);
+  }
+}
 </style>
 
 </head>
@@ -4747,5 +4785,49 @@ for (const grid of document.querySelectorAll('[data-name="Иллюстрация
       }
     });
   });
+}
+
+// Place the pupils on the same two layers as the scroll-controlled fill.
+for (const section of document.querySelectorAll('#desktop-impact, #mobile-impact')) {
+  const faces = Array.from(section.querySelectorAll('.pet-cat'), button => button.parentElement);
+  for (const face of faces) {
+    const outline = face.querySelector('.cat-outline');
+    const colors = outline ? ['outline', 'solid'] : ['solid'];
+    for (const color of colors) {
+      const eyes = document.createElement('span');
+      eyes.className = 'cat-eyes ' + color;
+      eyes.setAttribute('aria-hidden', 'true');
+      eyes.append(document.createElement('i'), document.createElement('i'));
+      face.insertBefore(eyes, face.querySelector('.pet-cat'));
+    }
+  }
+  function centerEyes() {
+    for (const face of faces) {
+      face.style.removeProperty('--look-x');
+      face.style.removeProperty('--look-y');
+    }
+  }
+  section.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !tracksEnabled.matches) return;
+    for (const face of faces) {
+      const rect = face.getBoundingClientRect();
+      const dx = event.clientX - rect.left - rect.width * .5;
+      const dy = event.clientY - rect.top - rect.height * .54;
+      const distance = Math.max(rect.width * .6, Math.hypot(dx, dy));
+      face.style.setProperty('--look-x', (dx / distance * 76) + '%');
+      face.style.setProperty('--look-y', (dy / distance * 9) + '%');
+    }
+  }, {passive:true});
+  section.addEventListener('pointerleave', centerEyes);
+  window.addEventListener('blur', centerEyes);
+}
+
+for (const card of document.querySelectorAll('#mobile-process [data-name^="Mobile / Карточка преимуществ"]')) {
+  let foldTimer;
+  card.addEventListener('pointerdown', () => {
+    clearTimeout(foldTimer);
+    card.classList.add('paper-folded');
+    foldTimer = setTimeout(() => card.classList.remove('paper-folded'), 650);
+  }, {passive:true});
 }
 </script></body></html>
