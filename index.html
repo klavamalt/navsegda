@@ -3098,7 +3098,7 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
   #desktop-process [data-name^="Карточка /"] .font-normal {font-size:16px}
 }
 #desktop-partner > [data-name="Как начать сотрудничество"] {gap:64px}
-.fields select:focus-visible {outline:2px solid #a34400;outline-offset:2px}
+.fields :is(input, textarea, select):focus {outline:2px solid #a34400;outline-offset:2px}
 
 @media (prefers-reduced-motion:no-preference) and (min-width:900px) {
   #desktop-process [data-layer="442:5420"] {transform:translateX(calc(-100% * var(--paw-rest,0)))}
@@ -3124,11 +3124,19 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 .format-field::after {
   content:"";position:absolute;right:20px;top:50%;width:24px;height:24px;
   transform:translateY(-50%);pointer-events:none;
-  background:center / contain no-repeat url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJhcnJvdy1kb3duIj4KPHBhdGggaWQ9IiYjMjA4OyYjMTQ4OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTc2OyYjMjA4OyYjMTg3OyYjMjA5OyYjMTQwOyAxIiBkPSJNMjAgOUwxMy40MTQxIDE1LjQzMDRDMTIuNjM2NCAxNi4xODk5IDExLjM2MzYgMTYuMTg5OSAxMC41ODU5IDE1LjQzMDRMNCA5IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMwMDk0NTgiLz4KPHBhdGggaWQ9IiYjMjA4OyYjMTQ4OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTc2OyYjMjA4OyYjMTg3OyYjMjA5OyYjMTQwOyAyIiBvcGFjaXR5PSIwIiBkPSJNMjMgMjNMMSAyM0wxIDFMMjMgMUwyMyAyM1oiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSIjMDA5NDU4Ii8+CjwvZz4KPC9zdmc+Cg==");
+  background-color:#fe7100;
+  mask:center / contain no-repeat url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJhcnJvdy1kb3duIj4KPHBhdGggaWQ9IiYjMjA4OyYjMTQ4OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTc2OyYjMjA4OyYjMTg3OyYjMjA5OyYjMTQwOyAxIiBkPSJNMjAgOUwxMy40MTQxIDE1LjQzMDRDMTIuNjM2NCAxNi4xODk5IDExLjM2MzYgMTYuMTg5OSAxMC41ODU5IDE1LjQzMDRMNCA5IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMwMDk0NTgiLz4KPHBhdGggaWQ9IiYjMjA4OyYjMTQ4OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTc2OyYjMjA4OyYjMTg3OyYjMjA5OyYjMTQwOyAyIiBvcGFjaXR5PSIwIiBkPSJNMjMgMjNMMSAyM0wxIDFMMjMgMUwyMyAyM1oiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSIjMDA5NDU4Ii8+CjwvZz4KPC9zdmc+Cg==");
 }
 .mobile .format-field::after {
   right:14px;transform:translateY(-50%) rotate(90deg);
-  background-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJhcnJvdy1yaWdodCI+CjxwYXRoIGlkPSImIzIwODsmIzE0ODsmIzIwODsmIzE4MTsmIzIwOTsmIzEzMDsmIzIwODsmIzE3NjsmIzIwODsmIzE4NzsmIzIwOTsmIzE0MDsgMSIgZD0iTTkgMjBMMTUuNDMwNCAxMy40MTQxQzE2LjE4OTkgMTIuNjM2NCAxNi4xODk5IDExLjM2MzYgMTUuNDMwNCAxMC41ODU5TDkgNCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRkU3MTAwIi8+CjxwYXRoIGlkPSImIzIwODsmIzE0ODsmIzIwODsmIzE4MTsmIzIwOTsmIzEzMDsmIzIwODsmIzE3NjsmIzIwODsmIzE4NzsmIzIwOTsmIzE0MDsgMiIgb3BhY2l0eT0iMCIgZD0iTTIzIDIzSDFWMUgyM1YyM1oiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSIjRkU3MTAwIi8+CjwvZz4KPC9zdmc+Cg==");
+  mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJhcnJvdy1yaWdodCI+CjxwYXRoIGlkPSImIzIwODsmIzE0ODsmIzIwODsmIzE4MTsmIzIwOTsmIzEzMDsmIzIwODsmIzE3NjsmIzIwODsmIzE4NzsmIzIwOTsmIzE0MDsgMSIgZD0iTTkgMjBMMTUuNDMwNCAxMy40MTQxQzE2LjE4OTkgMTIuNjM2NCAxNi4xODk5IDExLjM2MzYgMTUuNDMwNCAxMC41ODU5TDkgNCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRkU3MTAwIi8+CjxwYXRoIGlkPSImIzIwODsmIzE0ODsmIzIwODsmIzE4MTsmIzIwOTsmIzEzMDsmIzIwODsmIzE3NjsmIzIwODsmIzE4NzsmIzIwOTsmIzE0MDsgMiIgb3BhY2l0eT0iMCIgZD0iTTIzIDIzSDFWMUgyM1YyM1oiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSIjRkU3MTAwIi8+CjwvZz4KPC9zdmc+Cg==");
+}
+
+.cat-outline,.cat-color {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cat-color {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .cat-outline {clip-path:inset(0 0 calc(100% - var(--cat-edge,100%)) 0)}
+  .cat-color {visibility:visible;clip-path:inset(var(--cat-edge,100%) 0 0 0)}
 }
 </style>
 
@@ -4604,4 +4612,43 @@ window.addEventListener('scroll', requestEnvelopeFrame, {passive:true});
 window.addEventListener('resize', requestEnvelopeFrame);
 envelopeMotion.addEventListener('change', requestEnvelopeFrame);
 drawEnvelope();
+
+// Wipe between the dotted and solid artwork in the last two positions.
+const catRows = Array.from(document.querySelectorAll('[data-name="Иллюстрация / Статистика фонда"]')).map(grid => {
+  const filled = grid.querySelector('[data-name="Иллюстрация 3"] > img');
+  const middle = grid.querySelector('[data-name="Иллюстрация 5"]');
+  const last = middle.parentElement.firstElementChild;
+  const faces = [middle, last].map(slot => {
+    const outline = document.createElement('div');
+    outline.className = 'cat-outline';
+    outline.append(...slot.childNodes);
+    const color = filled.cloneNode(false);
+    color.className = 'cat-color';
+    slot.append(outline, color);
+    return slot;
+  });
+  return faces;
+});
+const catMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+let catFrame = 0;
+function drawCatFills() {
+  catFrame = 0;
+  if (!catMotion.matches) return;
+  for (const faces of catRows) {
+    const row = faces[0].getBoundingClientRect();
+    if (!row.height) continue;
+    const progress = (innerHeight * .94 - row.top) / (innerHeight * .4);
+    faces.forEach((face, index) => {
+      const amount = Math.min(1, Math.max(0, progress * 2 - index));
+      face.style.setProperty('--cat-edge', (100 * (1 - amount)).toFixed(2) + '%');
+    });
+  }
+}
+function scheduleCatFills() {
+  if (!catFrame && catMotion.matches) catFrame = requestAnimationFrame(drawCatFills);
+}
+window.addEventListener('scroll', scheduleCatFills, {passive:true});
+window.addEventListener('resize', scheduleCatFills);
+catMotion.addEventListener('change', scheduleCatFills);
+drawCatFills();
 </script></body></html>
