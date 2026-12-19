@@ -3140,11 +3140,9 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 }
 
 :root {
-  --cursor-paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%23fe7100' stroke='%23462c22' stroke-width='1' transform='rotate(-22 14 14)'%3E%3Cellipse cx='5.5' cy='11' rx='2.8' ry='3.7'/%3E%3Cellipse cx='10.7' cy='6.8' rx='2.8' ry='4'/%3E%3Cellipse cx='17.1' cy='6.8' rx='2.8' ry='4'/%3E%3Cellipse cx='22.5' cy='11.3' rx='2.8' ry='3.7'/%3E%3Cpath d='M5.8 21c0-2.6 2.8-4.6 4.6-7 2-2.7 5.2-2.8 7.2 0 1.8 2.4 4.6 4.4 4.6 7 0 4.7-4.8 3.7-8.2 2.8-3.5.9-8.2 1.9-8.2-2.8Z'/%3E%3C/g%3E%3C/svg%3E");
+  --paw-print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%23fe7100' transform='rotate(-22 14 14)'%3E%3Cellipse cx='5.5' cy='11' rx='2.8' ry='3.7'/%3E%3Cellipse cx='10.7' cy='6.8' rx='2.8' ry='4'/%3E%3Cellipse cx='17.1' cy='6.8' rx='2.8' ry='4'/%3E%3Cellipse cx='22.5' cy='11.3' rx='2.8' ry='3.7'/%3E%3Cpath d='M5.8 21c0-2.6 2.8-4.6 4.6-7 2-2.7 5.2-2.8 7.2 0 1.8 2.4 4.6 4.4 4.6 7 0 4.7-4.8 3.7-8.2 2.8-3.5.9-8.2 1.9-8.2-2.8Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 @media (hover:hover) and (pointer:fine) {
-  body,dialog {cursor:var(--cursor-paw) 6 6,auto}
-  a,button:not(:disabled),select,input[type="checkbox"],.consent,.cursor-pointer {cursor:var(--cursor-paw) 6 6,pointer}
   input:not([type=checkbox]),textarea {cursor:text}
 }
 .winter-effects {position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;user-select:none}
@@ -3161,7 +3159,7 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
   100% {transform:translate3d(0,103vh,0)}
 }
 .cursor-print {
-  width:13px;height:13px;background:var(--cursor-paw) center / contain no-repeat;
+  width:13px;height:13px;background:var(--paw-print) center / contain no-repeat;
   animation:print-fades .58s ease-out forwards;
 }
 @keyframes print-fades {from {opacity:.72} to {opacity:0}}
