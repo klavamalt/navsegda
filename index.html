@@ -5027,11 +5027,30 @@ for (const layout of document.querySelectorAll('main .layout')) {
       const [title, copy] = formats[selected];
       layout.querySelector('.format-title').textContent = title;
       layout.querySelector('.format-copy').textContent = copy;
-      layout.querySelector('select').value = selected;
+      const select = layout.querySelector('select');
+      select.value = selected;
+      select.setCustomValidity('');
     });
   }
 }
 for (const form of document.forms) {
+  form.addEventListener('invalid', ({target: field}) => {
+    let message = '';
+    if (field.validity.valueMissing) {
+      if (field.type === 'checkbox') message = 'Подтвердите согласие на обработку персональных данных.';
+      else if (field.tagName === 'SELECT') message = 'Выберите формат помощи.';
+      else message = 'Заполните это поле.';
+    } else if (field.validity.typeMismatch && field.type === 'email') {
+      message = 'Введите адрес электронной почты, например name@example.ru.';
+    }
+    field.setCustomValidity(message);
+  }, true);
+  const clearValidation = ({target}) => target.setCustomValidity?.('');
+  form.addEventListener('input', clearValidation);
+  form.addEventListener('change', clearValidation);
+  form.addEventListener('reset', () => {
+    for (const field of form.elements) field.setCustomValidity?.('');
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const body = Array.from(new FormData(form), ([key, value]) => key + ': ' + value).join('\n');
