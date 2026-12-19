@@ -3077,6 +3077,7 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 .fields :is(input, textarea, select):focus {outline:2px solid #a34400;outline-offset:2px}
 
 @media (prefers-reduced-motion:no-preference) and (min-width:900px) {
+  #desktop-process :is([data-layer="442:5420"], [data-layer="442:5415"]) {transition:transform 2s cubic-bezier(.35,0,.35,1)}
   #desktop-process [data-layer="442:5420"] {transform:translateX(calc(-100% * var(--paw-rest,0)))}
   #desktop-process [data-layer="442:5415"] {transform:translateX(calc(100% * var(--paw-rest,0)))}
   #desktop-process [data-name^="Карточка /"] {
