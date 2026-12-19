@@ -3078,6 +3078,16 @@ img {pointer-events:none}
 [data-format][aria-pressed=true] {background:white;color:#009458}
 [data-format][aria-pressed=false] {background:#009458;color:white}
 [data-format] p {color:inherit}
+#desktop-formats [data-format="Деньгами"] {left:60px;width:268px}
+#desktop-formats [data-format="Командой"] {width:268px}
+#desktop-formats [data-format] p {width:100%}
+#desktop-formats [data-layer="442:5300"].card-arrives {animation:none}
+#desktop-formats [data-format][aria-pressed="true"] {filter:none}
+#desktop-formats:has([data-format="Деньгами"][aria-pressed="true"]) [data-layer="442:5300"] {border-top-left-radius:0}
+#desktop-formats:has([data-format="Командой"][aria-pressed="true"]) [data-layer="442:5300"] {border-top-right-radius:0}
+[data-format]:focus-visible {outline:none}
+[data-format]:focus-visible p {text-decoration:underline;text-underline-offset:4px}
+
 .desktop [data-format][aria-pressed=true] {top:232px;padding-top:22px}
 .desktop [data-format][aria-pressed=false] {top:248px;padding-top:16px}
 form [role="status"] {background:white;color:#222127;padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.25;position:absolute;z-index:2;bottom:0;left:5%;width:90%;transform:translateY(85%)}
