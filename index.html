@@ -3083,8 +3083,6 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 .fields :is(input, textarea, select):focus {outline:2px solid #a34400;outline-offset:2px}
 
 @media (prefers-reduced-motion:no-preference) and (min-width:900px) {
-  #desktop-process.paws-visible {--paw-rest:0}
-  #desktop-process :is([data-layer="442:5420"], [data-layer="442:5415"]) {transition:transform 1s cubic-bezier(.35,0,.35,1)}
   #desktop-process [data-layer="442:5420"] {transform:translateX(calc(-100% * var(--paw-rest,1)))}
   #desktop-process [data-layer="442:5415"] {transform:translateX(calc(100% * var(--paw-rest,1)))}
   #desktop-process [data-name^="Карточка /"] {
@@ -4945,12 +4943,9 @@ function drawEnvelope() {
   const rect = envelope.getBoundingClientRect();
   const visibleDepth = (innerHeight - rect.top) / rect.height;
   const paw = envelopePaw.getBoundingClientRect();
-  // Start the entrance when the paws themselves are in view.
-  if (paw.top + paw.height * .55 <= innerHeight * .88 && paw.bottom > 0) {
-    envelope.classList.add('paws-visible');
-  } else if (paw.top >= innerHeight || paw.bottom <= 0) {
-    envelope.classList.remove('paws-visible');
-  }
+  const pawCenter = paw.top + paw.height / 2;
+  const pawDepth = 1 - pawCenter / innerHeight;
+  envelope.style.setProperty('--paw-rest', remaining(pawDepth, .04, .49));
   letters.forEach((letter, index) => {
     const delay = index * .055;
     const distance = remaining(visibleDepth, .32 + delay, .74 + delay);
