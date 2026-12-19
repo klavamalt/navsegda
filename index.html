@@ -4980,30 +4980,18 @@ const catRows = Array.from(document.querySelectorAll('[data-name="Иллюстр
 });
 const catMotion = matchMedia('(prefers-reduced-motion: no-preference)');
 let catFrame = 0;
-const fillLevels = new Map();
-let previousFillTime = 0;
-function drawCatFills(time = performance.now()) {
+function drawCatFills() {
   catFrame = 0;
   if (!catMotion.matches) return;
-  const elapsed = Math.min(64, Math.max(0, time - previousFillTime));
-  previousFillTime = time;
-  let moving = false;
   for (const faces of catRows) {
     const row = faces[0].getBoundingClientRect();
     if (!row.height) continue;
-    const target = Math.min(2, Math.max(0, (innerHeight * .94 - row.top) / innerHeight * 2));
-    const current = fillLevels.get(faces) || 0;
-    // Each face takes at least three seconds, even after a large scroll jump.
-    const step = elapsed / 3000;
-    const level = current + Math.sign(target - current) * Math.min(step, Math.abs(target - current));
-    fillLevels.set(faces, level);
+    const level = 2 * (innerHeight - row.top) / innerHeight;
     faces.forEach((face, index) => {
       const amount = Math.min(1, Math.max(0, level - index));
       face.style.setProperty('--cat-edge', (100 * (1 - amount)).toFixed(2) + '%');
     });
-    if (Math.abs(target - level) > .00001) moving = true;
   }
-  if (moving) scheduleCatFills();
 }
 function scheduleCatFills() {
   if (!catFrame && catMotion.matches) catFrame = requestAnimationFrame(drawCatFills);
