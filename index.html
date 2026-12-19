@@ -3148,6 +3148,26 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 @media (max-width:899px) {
   html {scroll-padding-top:calc(min(19.48718vw,110.2px) + 8px)}
 }
+
+.pet-cat {
+  position:absolute;inset:0;z-index:1;pointer-events:auto;
+  cursor:pointer;border-radius:35%;touch-action:manipulation;
+}
+.pet-cat:focus-visible {outline:2px dashed white;outline-offset:2px}
+.cat-purr::after {
+  content:"♥";position:absolute;top:7%;right:8%;z-index:2;
+  color:#fff1df;font:700 26px/1 Arial,sans-serif;pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .cat-purr {transform-origin:50% 85%;animation:cat-nod .46s ease-in-out}
+  .cat-purr::after {animation:cat-heart .75s ease-out both}
+  @keyframes cat-nod {25% {rotate:-5deg} 65% {rotate:3deg} 100% {rotate:0deg}}
+  @keyframes cat-heart {
+    from {opacity:0;translate:0 6px}
+    25% {opacity:1}
+    to {opacity:0;translate:4px -13px}
+  }
+}
 </style>
 
 </head>
@@ -4697,4 +4717,35 @@ window.addEventListener('pointermove', event => {
   }
   lastStep = {x, y, time:event.timeStamp};
 }, {passive:true});
+
+// Each illustration keeps its scroll fill while responding to a tap or keypress.
+for (const grid of document.querySelectorAll('[data-name="Иллюстрация / Статистика фонда"]')) {
+  const row = grid.querySelector('[data-name="Иллюстрация 3"]').parentElement;
+  const faces = Array.from(row.children).sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft);
+  const petted = new Set();
+  function respond(face) {
+    clearTimeout(face.petTimer);
+    face.classList.remove('cat-purr');
+    void face.offsetWidth;
+    face.classList.add('cat-purr');
+    face.petTimer = setTimeout(() => face.classList.remove('cat-purr'), 750);
+  }
+  faces.forEach((face, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pet-cat';
+    button.setAttribute('aria-label', 'Погладить котика ' + (index + 1));
+    button.title = 'Погладить котика';
+    face.append(button);
+    button.addEventListener('click', () => {
+      petted.add(face);
+      if (petted.size === faces.length) {
+        faces.forEach(respond);
+        petted.clear();
+      } else {
+        respond(face);
+      }
+    });
+  });
+}
 </script></body></html>
