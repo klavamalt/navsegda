@@ -4664,7 +4664,7 @@ function drawCatFills() {
   for (const faces of catRows) {
     const row = faces[0].getBoundingClientRect();
     if (!row.height) continue;
-    const progress = (innerHeight * .94 - row.top) / (innerHeight * .4);
+    const progress = (innerHeight * .94 - row.top) / (innerHeight * .8);
     faces.forEach((face, index) => {
       const amount = Math.min(1, Math.max(0, progress * 2 - index));
       face.style.setProperty('--cat-edge', (100 * (1 - amount)).toFixed(2) + '%');
