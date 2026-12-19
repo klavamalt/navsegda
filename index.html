@@ -2942,7 +2942,12 @@ body {margin:0;color:#222127;background:white;font-family:"Helvetica Neue",Arial
 .mobile {display:none}
 .mobile.layout > section + section {margin-block-start:calc(16px / var(--mobile-scale,1))}
 @media(max-width:899px){.desktop{display:none}.mobile{display:block}}
-dialog {position:fixed;inset:0 0 auto;margin:0 auto;border:0;padding:0;max-height:100dvh;max-width:100vw;overflow:auto;background:white}
+dialog {position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;overflow:auto;background:white}
+dialog .menu {width:auto}
+.menu [data-layer="442:6114"] {margin-right:auto}
+.menu [data-layer="442:6127"] > a > div:first-child {flex:1;min-width:0}
+.menu [data-name="Разделитель"],.menu [data-layer="448:1606"] {width:100%}
+.menu [data-layer="442:6172"] {left:50%;transform:translateX(-50%)}
 dialog::backdrop {background:#22212780}
 body:has(dialog[open]) {overflow:hidden}
 [data-name="Главный экран"] {overflow:clip}
@@ -3001,14 +3006,15 @@ img {pointer-events:none}
 .email-row {display:flex;padding:6px;background:white;border-radius:16px}
 .email-row input {flex:1;border-radius:16px}.email-row button {width:180px;height:52px}
 .subscription .consent {margin-top:16px}
-.mobile .application {width:350px;height:580px;padding:24px 16px;border-radius:20px;font-size:16px}
+.mobile .application {width:350px;height:auto;padding:24px 16px 40px;border-radius:20px;font-size:16px}
 .mobile .application h2 {font-size:24px;line-height:29px}
 .mobile .application p {margin:7px 0 16px}
-.mobile .fields {grid-template-columns:1fr;gap:12px}
+.mobile .fields {grid-template-columns:1fr;gap:16px}
 .mobile .fields input,.mobile .fields select,.mobile .email-row input {height:50px}
 .mobile .fields textarea {height:94px}
 .mobile .consent {font-size:13px;line-height:16px;gap:10px}
-.mobile .application .consent {margin:15px 0}
+.mobile .application .consent {margin:24px 0}
+#mobile-partner [data-layer="442:5987"] {height:auto}
 .mobile .consent input {width:20px;height:20px}
 .mobile .application button,.mobile .subscription button {height:48px;border-radius:14px}
 .mobile .subscription {width:350px;font-size:16px;margin-top:9px}
@@ -4634,7 +4640,7 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 </div>
 </section>
-<section aria-label="Как начать сотрудничество" style="height:1181px" id="mobile-partner">
+<section aria-label="Как начать сотрудничество" id="mobile-partner">
 <div class="content-stretch flex flex-col gap-[32px] items-start pb-[164px] px-[20px] relative size-full" data-layer="442:5987" data-name="Как начать сотрудничество">
 <div class="absolute h-[37px] left-[20px] top-[467px] w-[194px]" data-layer="442:5988" data-name="Резервный контейнер">
 </div>
