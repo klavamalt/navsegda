@@ -3058,9 +3058,6 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
     height:auto;
   }
 }
-.desktop .email-row:has(input:focus-visible) {outline:2px solid #103f31;outline-offset:3px}
-.desktop .email-row input:focus-visible {outline:none}
-.mobile .email-row input:focus-visible {outline:2px solid #103f31;outline-offset:2px}
 .desktop .subscription .consent {font-size:15px;line-height:1.4;gap:10px;align-items:flex-start}
 .desktop .subscription .consent input {width:20px;height:20px}
 .consent a {text-decoration-thickness:1px;text-underline-offset:3px}
@@ -3100,8 +3097,27 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
   #desktop-process [data-name^="Карточка /"] .font-medium {font-size:26px;line-height:32px}
   #desktop-process [data-name^="Карточка /"] .font-normal {font-size:16px}
 }
-#desktop-partner > [data-name="Как начать сотрудничество"] {gap:80px}
+#desktop-partner > [data-name="Как начать сотрудничество"] {gap:64px}
 .fields select:focus-visible {outline:2px solid #a34400;outline-offset:2px}
+
+@media (prefers-reduced-motion:no-preference) and (min-width:900px) {
+  #desktop-process [data-layer="442:5420"] {transform:translateX(calc(-100% * var(--paw-rest,0)))}
+  #desktop-process [data-layer="442:5415"] {transform:translateX(calc(100% * var(--paw-rest,0)))}
+  #desktop-process [data-name^="Карточка /"] {
+    transform:translateY(var(--letter-offset,0px));
+    clip-path:inset(-2px -2px var(--letter-offset,0px));
+  }
+}
+.email-row input:focus-visible {
+  outline:none;
+  background-image:linear-gradient(#bd5000,#bd5000);
+  background-repeat:no-repeat;
+  background-position:center calc(100% - 6px);
+  background-size:calc(100% - 36px) 2px;
+}
+@media (forced-colors:active) {
+  .email-row input:focus-visible {outline:2px solid Highlight;outline-offset:-4px}
+}
 </style>
 
 </head>
@@ -4529,6 +4545,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   }, { threshold: 0.12 });
   const cards = '[data-name^="Карточка /"], [data-name^="Mobile / Карточка бизнеса"], [data-name^="Mobile / Потребность"]';
   for (const section of document.querySelectorAll('main section')) {
+    if (section.id === 'desktop-process') continue;
     section.querySelectorAll(cards).forEach((card, index) => {
       card.style.setProperty('--arrival-delay', (index % 4) * 55 + 'ms');
       observer.observe(card);
@@ -4546,4 +4563,33 @@ for (const card of document.querySelectorAll('#desktop-needs [data-name^="Кар
   for (let step = 0; step < 3; step++) trail.append(document.createElement('i'));
   card.append(trail);
 }
+
+// Reveal the letters behind the envelope flap as the reader scrolls.
+const envelope = document.querySelector('#desktop-process');
+const letters = Array.from(envelope.querySelectorAll('[data-name^="Карточка /"]'));
+const envelopeMotion = matchMedia('(min-width:900px) and (prefers-reduced-motion:no-preference)');
+let envelopeFrame = 0;
+function remaining(distance, start, end) {
+  const t = Math.max(0, Math.min(1, (distance - start) / (end - start)));
+  return 1 - t * t * (3 - 2 * t);
+}
+function drawEnvelope() {
+  envelopeFrame = 0;
+  if (!envelopeMotion.matches) return;
+  const rect = envelope.getBoundingClientRect();
+  const visibleDepth = (innerHeight - rect.top) / rect.height;
+  envelope.style.setProperty('--paw-rest', remaining(visibleDepth, .64, .99));
+  letters.forEach((letter, index) => {
+    const delay = index * .055;
+    const distance = remaining(visibleDepth, .32 + delay, .74 + delay);
+    letter.style.setProperty('--letter-offset', (92 * distance).toFixed(2) + 'px');
+  });
+}
+function requestEnvelopeFrame() {
+  if (envelopeMotion.matches && !envelopeFrame) envelopeFrame = requestAnimationFrame(drawEnvelope);
+}
+window.addEventListener('scroll', requestEnvelopeFrame, {passive:true});
+window.addEventListener('resize', requestEnvelopeFrame);
+envelopeMotion.addEventListener('change', requestEnvelopeFrame);
+drawEnvelope();
 </script></body></html>
