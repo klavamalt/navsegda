@@ -2955,7 +2955,8 @@ dialog::backdrop {background:white}
 body:has(dialog[open]) {overflow:hidden}
 [data-name="Главный экран"] {overflow:clip}
 a,button:not(:disabled),select,input[type="checkbox"] {cursor:pointer}
-:focus-visible {outline:3px solid #2a65c8;outline-offset:2px}
+:root {--focus-color:#fe7100}
+:focus-visible {outline:3px solid var(--focus-color);outline-offset:2px}
 .menu [data-layer="448:1598"]:focus-visible {outline:none;text-decoration:none}
 a:hover,button:not(:disabled):hover {filter:brightness(.94)}
 img {pointer-events:none}
@@ -3015,7 +3016,7 @@ img {pointer-events:none}
 }
 .consent input:checked {background:#fe7100;border-color:#fe7100}
 .consent input:checked::after {opacity:1}
-.consent input:focus-visible {outline:3px solid #222127;outline-offset:3px}
+.consent input:focus-visible {outline:3px solid var(--focus-color);outline-offset:3px}
 @media (hover:hover) {
   .consent:hover input {box-shadow:0 0 0 4px #fe710044}
   .consent:hover input:not(:checked) {background:#ffead7;border-color:#c55300}
@@ -3148,7 +3149,7 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 #desktop-partner [data-name^="Шаг /"] [data-name="Блок / Заголовок и описание"] {padding-top:4px}
 #desktop-partner [data-name^="Шаг /"] .font-medium {text-box-trim:none}
 #desktop-partner > [data-name="Как начать сотрудничество"] {gap:64px}
-.fields :is(input, textarea, select):focus {outline:2px solid #a34400;outline-offset:2px}
+.fields :is(input, textarea, select):focus {outline:2px solid var(--focus-color);outline-offset:2px}
 
 @media (prefers-reduced-motion:no-preference) and (min-width:900px) {
   #desktop-process [data-layer="442:5420"] {transform:translateX(calc(-100% * var(--paw-rest,1)))}
@@ -3160,7 +3161,7 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 }
 .email-row input:focus-visible {
   outline:none;
-  background-image:linear-gradient(#bd5000,#bd5000);
+  background-image:linear-gradient(var(--focus-color),var(--focus-color));
   background-repeat:no-repeat;
   background-position:center calc(100% - 6px);
   background-size:calc(100% - 36px) 2px;
@@ -3230,7 +3231,7 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
   position:absolute;inset:0;z-index:1;pointer-events:auto;
   cursor:pointer;border-radius:35%;touch-action:manipulation;
 }
-.pet-cat:focus-visible {outline:2px dashed white;outline-offset:2px}
+.pet-cat:focus-visible {outline:2px dashed var(--focus-color);outline-offset:2px}
 .cat-purr::after {
   content:"♥";position:absolute;top:7%;right:8%;z-index:2;
   color:#fff1df;font:700 26px/1 Arial,sans-serif;pointer-events:none;
@@ -3285,7 +3286,7 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 .calendar-day {pointer-events:all;cursor:pointer;touch-action:manipulation;outline:none}
 .calendar-day .day-face {pointer-events:none;transform-box:fill-box;transform-origin:center;transform:rotate(var(--sticker-angle,var(--tilt,0deg)))}
 .calendar-day[aria-pressed="false"] .day-face {display:none}
-.calendar-day:focus-visible .day-hit {stroke:#874000;stroke-width:2}
+.calendar-day:focus-visible .day-hit {stroke:var(--focus-color);stroke-width:2}
 
 </style></head>
 <body>
