@@ -2975,13 +2975,13 @@ img {pointer-events:none}
   transform:translateY(-8%) rotate(45deg);
   opacity:0;
 }
-.consent input:checked {background:#007c4a;border-color:#007c4a}
+.consent input:checked {background:#fe7100;border-color:#fe7100}
 .consent input:checked::after {opacity:1}
 .consent input:focus-visible {outline:3px solid #222127;outline-offset:3px}
 @media (hover:hover) {
   .consent:hover input {box-shadow:0 0 0 4px #fe710044}
   .consent:hover input:not(:checked) {background:#ffead7;border-color:#c55300}
-  .consent:hover input:checked {box-shadow:0 0 0 4px #00945844}
+  .consent:hover input:checked {box-shadow:0 0 0 4px #fe710044}
 }
 @media (forced-colors:active) {
   .consent input {appearance:auto}
@@ -3095,6 +3095,13 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 .format-title, .format-copy {height:auto;width:100%}
 .desktop [data-layer="442:5300"] {justify-content:center;padding-block:32px}
 .mobile [data-layer="442:5892"] {height:auto;margin-top:auto;padding-top:0;z-index:1}
+
+@media (min-width:1200px) {
+  #desktop-process [data-name^="Карточка /"] .font-medium {font-size:26px;line-height:32px}
+  #desktop-process [data-name^="Карточка /"] .font-normal {font-size:16px}
+}
+#desktop-partner > [data-name="Как начать сотрудничество"] {gap:80px}
+.fields select:focus-visible {outline:2px solid #a34400;outline-offset:2px}
 </style>
 
 </head>
@@ -3641,7 +3648,7 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 <div class="absolute inset-[34.84%_32.71%_55.5%_57.08%]" data-layer="442:5587" data-name="Маскот / Деталь лапы">
 <img alt="" class="absolute block inset-0 max-w-none size-full" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE0NyIgaGVpZ2h0PSI5NCIgdmlld0JveD0iMCAwIDE0NyA5NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IiYjMjA4OyYjMTU2OyYjMjA4OyYjMTc2OyYjMjA5OyYjMTI5OyYjMjA4OyYjMTg2OyYjMjA4OyYjMTkwOyYjMjA5OyYjMTMwOyAvICYjMjA4OyYjMTQ4OyYjMjA4OyYjMTgxOyYjMjA5OyYjMTMwOyYjMjA4OyYjMTc2OyYjMjA4OyYjMTg3OyYjMjA5OyYjMTQwOyAmIzIwODsmIzE4NzsmIzIwODsmIzE3NjsmIzIwODsmIzE5MTsmIzIwOTsmIzEzOTsiIGQ9Ik0xMTEuNjU5IDBDMTE0Ljc3NyAyLjc0Mzk3IDEzOS4zNDIgMS41MzQ0NCAxNDAuOTc0IDkuMDYzNDJDMTM4LjMwOCAxNi45MTYzIDEyMi4zMDcgMTguNTk5NyAxMTguNDk2IDI0LjgwMDhDMTE4LjczMiAzMy4zODIgMTU2LjAzIDMwLjg0NTkgMTQ0Ljk0MSA0Ni41MDU1QzE0My42OCA0OC4yODUzIDEzOC4yODQgNTAuMjc3MSAxMzYuMzE3IDUxLjIyOTdDMTE3LjY2NiA1Ny45MDIxIDk3LjM5NTkgNjEuMDM1OCA3OC4xODUzIDY1LjcyMUM3MC4yNTQ2IDY3LjY2ODggNjIuNDI4OSA3MC4wMjE0IDU0LjczOTcgNzIuNzcwMkM0OC42MDI0IDc0LjkzNjUgNDIuNTQ3NiA3Ny4zMzA5IDM2LjU4OTggNzkuOTQ5NEMzMS4zMjk3IDgyLjI5MDIgMTIuNzg5OSA5Mi4zOTcxIDAgOTRWMTguMzI0M0MzLjExMDIxIDE2Ljk1NDIgNS45MTk5OCAxNS41NDEzIDYuMTY3NDYgMTQuNzA1M0M2LjE3ODQ5IDE0LjY2NTggNi4xNTkyNyAxNC42MjM1IDYuMTU0NzcgMTQuNTgyMkM4LjE2OTkzIDEzLjQ3NTcgMTguNDU0OSAxMS4xMDU5IDIxLjAxMDYgMTAuMzgwOEM1MS45NTY1IDEuNjA1MjYgODAuMDUzMyAxLjEwNDM5IDExMS42NTkgMFoiIGZpbGw9IiM0NjQ2NDYiLz4KPC9zdmc+Cg==">
 </div>
-<form class="application" data-layer="442:5588" data-name="Форма заявки" data-subject="Заявка на партнёрство"><h2>Стать партнёром</h2><p>Ответим в течение 1–3 рабочих дней</p><div class="fields"><input name="Название компании" aria-label="Название компании" placeholder="Название компании" autocomplete="organization" required=""><input name="Ваше имя" aria-label="Ваше имя" placeholder="Ваше имя" autocomplete="name" required=""><input name="Телефон или email" aria-label="Телефон или email" placeholder="Телефон или email" autocomplete="off" required=""><select required="" aria-label="Формат помощи" name="Формат помощи"><option value="">Формат помощи</option><option>Деньгами</option><option>Товарами</option><option>Услугами</option><option>Акциями</option><option>Командой</option></select><textarea placeholder="Комментарий" aria-label="Комментарий" name="Комментарий"></textarea></div><label class="consent"><input type="checkbox" required=""><span>Я даю согласие на обработку персональных данных согласно <a href="https://foreverfund.ru/docs/pd_policy.pdf">политике обработки персональных данных</a></span></label><button type="submit">Отправить заявку</button></form>
+<form class="application" data-layer="442:5588" data-name="Форма заявки" data-subject="Заявка на партнёрство"><h2>Стать партнёром</h2><p>Ответим в течение 1–3 рабочих дней</p><div class="fields"><input name="Название компании" aria-label="Название компании" placeholder="Название компании" autocomplete="organization" required=""><input name="Ваше имя" aria-label="Ваше имя" placeholder="Ваше имя" autocomplete="name" required=""><input name="Телефон или email" aria-label="Телефон или email" placeholder="Телефон или email" autocomplete="off" required=""><select required="" aria-label="Формат помощи" name="Формат помощи"><option value="" disabled selected>Как вы хотите помочь?</option><option value="Деньгами">Перечислить деньги</option><option value="Товарами">Передать корм или вещи</option><option value="Услугами">Помочь услугой, например доставкой</option><option value="Акциями">Провести благотворительную акцию</option><option value="Командой">Привлечь коллег к сбору</option><option value="Помогите выбрать">Пока не знаю — помогите выбрать</option></select><textarea placeholder="Комментарий" aria-label="Комментарий" name="Комментарий"></textarea></div><label class="consent"><input type="checkbox" required=""><span>Я даю согласие на обработку персональных данных согласно <a href="https://foreverfund.ru/docs/pd_policy.pdf">политике обработки персональных данных</a></span></label><button type="submit">Отправить заявку</button></form>
 </div>
 </section>
 <section aria-label="Остаёмся на связи" style="height:274px" id="desktop-news">
@@ -4240,7 +4247,7 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 </div>
 </div>
 </div>
-<form class="application" data-layer="442:5999" data-name="Форма заявки" data-subject="Заявка на партнёрство"><h2>Стать партнёром</h2><p>Ответим в течение 1–3 рабочих дней</p><div class="fields"><input name="Название компании" aria-label="Название компании" placeholder="Название компании" autocomplete="organization" required=""><input name="Ваше имя" aria-label="Ваше имя" placeholder="Ваше имя" autocomplete="name" required=""><input name="Телефон или email" aria-label="Телефон или email" placeholder="Телефон или email" autocomplete="off" required=""><select required="" aria-label="Формат помощи" name="Формат помощи"><option value="">Формат помощи</option><option>Деньгами</option><option>Товарами</option><option>Услугами</option><option>Акциями</option><option>Командой</option></select><textarea placeholder="Комментарий" aria-label="Комментарий" name="Комментарий"></textarea></div><label class="consent"><input type="checkbox" required=""><span>Я даю согласие на обработку персональных данных согласно <a href="https://foreverfund.ru/docs/pd_policy.pdf">политике обработки персональных данных</a></span></label><button type="submit">Отправить заявку</button></form>
+<form class="application" data-layer="442:5999" data-name="Форма заявки" data-subject="Заявка на партнёрство"><h2>Стать партнёром</h2><p>Ответим в течение 1–3 рабочих дней</p><div class="fields"><input name="Название компании" aria-label="Название компании" placeholder="Название компании" autocomplete="organization" required=""><input name="Ваше имя" aria-label="Ваше имя" placeholder="Ваше имя" autocomplete="name" required=""><input name="Телефон или email" aria-label="Телефон или email" placeholder="Телефон или email" autocomplete="off" required=""><select required="" aria-label="Формат помощи" name="Формат помощи"><option value="" disabled selected>Как вы хотите помочь?</option><option value="Деньгами">Перечислить деньги</option><option value="Товарами">Передать корм или вещи</option><option value="Услугами">Помочь услугой, например доставкой</option><option value="Акциями">Провести благотворительную акцию</option><option value="Командой">Привлечь коллег к сбору</option><option value="Помогите выбрать">Пока не знаю — помогите выбрать</option></select><textarea placeholder="Комментарий" aria-label="Комментарий" name="Комментарий"></textarea></div><label class="consent"><input type="checkbox" required=""><span>Я даю согласие на обработку персональных данных согласно <a href="https://foreverfund.ru/docs/pd_policy.pdf">политике обработки персональных данных</a></span></label><button type="submit">Отправить заявку</button></form>
 </div>
 </section>
 <section aria-label="Остаёмся на связи" style="height:356px" id="mobile-news">
