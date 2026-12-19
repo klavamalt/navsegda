@@ -2950,6 +2950,9 @@ a,button:not(:disabled),select,input[type="checkbox"] {cursor:pointer}
 a:hover,button:not(:disabled):hover {filter:brightness(.94)}
 img {pointer-events:none}
 [data-name^="Маскот"],[data-name^="Иллюстрация"],[data-name="Фон"],[data-name="Главный экран / Маскоты"] {pointer-events:none}
+[data-layer="442:4902"] {column-gap:117px}
+[data-layer="442:4913"] {width:652px}
+[data-layer="442:4914"] {width:631px;column-gap:28px}
 .application,.subscription {position:relative;flex:none}
 .application {width:762px;padding:40px;background:#fdf4e9;border-radius:32px;font-size:18px}
 .application h2 {font-size:32px;font-weight:500;line-height:40px}
@@ -3079,7 +3082,7 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 
 @media (prefers-reduced-motion:no-preference) and (min-width:900px) {
   #desktop-process.paws-visible {--paw-rest:0}
-  #desktop-process :is([data-layer="442:5420"], [data-layer="442:5415"]) {transition:transform 2s cubic-bezier(.35,0,.35,1)}
+  #desktop-process :is([data-layer="442:5420"], [data-layer="442:5415"]) {transition:transform 1s cubic-bezier(.35,0,.35,1)}
   #desktop-process [data-layer="442:5420"] {transform:translateX(calc(-100% * var(--paw-rest,1)))}
   #desktop-process [data-layer="442:5415"] {transform:translateX(calc(100% * var(--paw-rest,1)))}
   #desktop-process [data-name^="Карточка /"] {
