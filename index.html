@@ -2948,6 +2948,8 @@ dialog .menu {width:auto}
 .menu [data-layer="442:6127"] > a > div:first-child {flex:1;min-width:0}
 .menu [data-name="Разделитель"],.menu [data-layer="448:1606"] {width:100%}
 .menu [data-layer="442:6172"] {left:50%;transform:translateX(-50%)}
+#menu-open {display:grid;place-items:center;padding:0;color:#222127}
+#menu-open svg {display:block;width:calc(24px / var(--mobile-scale,1));height:auto}
 dialog::backdrop {background:#22212780}
 body:has(dialog[open]) {overflow:hidden}
 [data-name="Главный экран"] {overflow:clip}
@@ -4124,12 +4126,9 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </a>
 </div>
 <button class="bg-[white] block cursor-pointer relative rounded-[12px] shrink-0 size-[44px]" data-layer="442:5687" data-name="Кнопка / Меню" aria-label="Открыть меню" id="menu-open">
-<div class="absolute bg-[#222127] h-[2px] left-[10px] rounded-[1px] top-[13px] w-[24px]" data-layer="442:5688" data-name="Линия 1">
-</div>
-<div class="absolute bg-[#222127] h-[2px] left-[10px] rounded-[1px] top-[21px] w-[24px]" data-layer="442:5689" data-name="Линия 2">
-</div>
-<div class="absolute bg-[#222127] h-[2px] left-[10px] rounded-[1px] top-[29px] w-[24px]" data-layer="442:5690" data-name="Линия 3">
-</div>
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+  <path d="M2 5h20 M2 12h20 M2 19h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>
 </button>
 </div>
 </div>
