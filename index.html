@@ -3219,6 +3219,9 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
 /* Оставляем место для закреплённой шапки при переходе по якорям. */
 #desktop-top, #mobile-top {position:sticky;top:0;z-index:20;background:white}
 html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
+@media (prefers-reduced-motion:no-preference) {
+  html:has(.application:target) {scroll-behavior:smooth}
+}
 @media (max-width:899px) {
   html {scroll-padding-top:calc(min(19.48718vw,110.2px) + 8px)}
 }
