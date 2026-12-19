@@ -2961,6 +2961,21 @@ img {pointer-events:none}
 [data-layer="442:4914"] {width:655px;column-gap:34px}
 #desktop-intro [data-layer="442:4968"] {height:195px}
 #desktop-intro [data-layer="442:4967"] {height:auto}
+
+#mobile-intro [data-layer="442:5691"] {height:auto;gap:16px;padding-block:16px 0}
+#mobile-intro [data-layer="442:5692"],#mobile-intro [role="heading"],#mobile-intro [data-layer="442:5694"] {height:auto;width:100%}
+#mobile-intro [role="heading"] {font-size:58px}
+#mobile-intro a {align-items:center;padding-block:0;min-height:calc(48px / var(--mobile-scale,1))}
+#mobile-intro a p {height:auto}
+.mobile-intro-art {align-self:center;position:relative;width:390px;height:clamp(180px,32svh,300px);overflow:clip;pointer-events:none}
+.mobile-intro-scene {position:absolute;top:-316px;width:390px;height:844px}
+@media (orientation:landscape) and (max-height:500px) {
+  #mobile-intro [data-layer="442:5691"] {display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:start;padding-top:8px;gap:12px}
+  .mobile-intro-art {grid-column:1/-1;justify-self:center}
+  #mobile-intro [role="heading"] {font-size:36px}
+  #mobile-intro [role="heading"] p {display:inline}
+}
+
 .application,.subscription {position:relative;flex:none}
 .application {width:762px;padding:40px;background:#fdf4e9;border-radius:32px;font-size:18px}
 .application h2 {font-size:32px;font-weight:500;line-height:40px}
@@ -3024,6 +3039,25 @@ img {pointer-events:none}
 
 #mobile-news {background:#009458;padding-bottom:calc(16px / var(--mobile-scale,1))}
 #mobile-news + #mobile-footer {margin-block-start:0}
+
+#mobile-footer {
+  --tap-size:max(48px,calc(48px / var(--mobile-scale,1)));
+  --footer-text:max(18px,calc(18px / var(--mobile-scale,1)));
+  font-size:var(--footer-text);
+  line-height:1.4;
+}
+#mobile-footer a {display:flex;align-items:center;min-height:var(--tap-size)}
+#mobile-footer [data-name="Соцсети"] a {width:var(--tap-size);height:var(--tap-size)}
+#mobile-footer [data-name^="Ссылки /"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#mobile-footer [data-name^="Ссылки /"] > div {width:100%;min-width:0}
+#mobile-footer .font-medium {font-size:max(20px,calc(20px / var(--mobile-scale,1)));line-height:1.25}
+#mobile-footer [data-name^="Ссылки /"] > div > :first-child {display:flex;align-items:center;min-height:var(--tap-size)}
+#mobile-footer [data-name="Ссылки"] a {padding-block:6px;line-height:1.35}
+#mobile-footer [data-layer="442:6111"] p + p {margin-top:6px}
+@media(max-width:360px) {
+  #mobile-footer [data-name^="Ссылки /"] {grid-template-columns:1fr}
+}
+
 #mobile-news [data-layer="442:6016"] {height:auto}
 #mobile-news [data-layer="442:6017"] {height:auto;padding-bottom:46px}
 #mobile-news .consent {font-size:16px;line-height:21px}
@@ -4098,7 +4132,7 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 </div>
 </section>
-<section aria-label="Главный экран" style="height:844px" id="mobile-intro">
+<section aria-label="Главный экран" id="mobile-intro">
 <div class="content-stretch flex flex-col items-start justify-between pb-[48px] pt-[30px] px-[20px] relative size-full" data-layer="442:5691" data-name="Главный экран">
 <div class="[word-break:break-word] content-stretch flex flex-col gap-[8px] h-[263px] items-start not-italic relative shrink-0 w-full" data-layer="442:5692" data-name="Заголовок и описание">
 <div class="font-display h-[189px] leading-[0] min-w-full relative shrink-0 text-[#2a2630] text-[length:70px] uppercase w-[min-content]" data-layer="442:5693" role="heading" aria-level="1">
@@ -4109,6 +4143,10 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 <p class="font-normal h-[66px] leading-[1.35] relative shrink-0 text-[color:#222127] text-[length:16px] w-[329px]" data-layer="442:5694">Помогать животным может любой бизнес. Подберём формат сотрудничества под ваши возможности</p>
 </div>
+<a class="bg-[#009458] content-stretch flex h-[48px] items-start pb-[14px] pt-[15px] px-[12px] relative rounded-[14px] shrink-0 w-full" data-layer="448:1606" data-name="Mobile / Кнопка / Партнёр • основная" href="#mobile-partner">
+<p class="[word-break:break-word] flex-[1_0_0] font-medium h-[19px] leading-[22px] min-w-px not-italic relative text-[color:white] text-[length:16px] text-center" data-layer="457:1882">Стать партнёром</p>
+</a>
+<div class="mobile-intro-art" aria-hidden="true"><div class="mobile-intro-scene">
 <div class="absolute flex h-[444.691px] items-center justify-center left-[108px] top-[145.51px] w-[410.528px]" data-layer="442:5695">
 <div class="flex-none rotate-[-26.96deg]">
 <div class="h-[357px] relative w-[279px]" data-name="Главный экран / Маскот пса">
@@ -4193,9 +4231,7 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 </div>
 </div>
-<a class="bg-[#009458] content-stretch flex h-[48px] items-start pb-[14px] pt-[15px] px-[12px] relative rounded-[14px] shrink-0 w-full" data-layer="448:1606" data-name="Mobile / Кнопка / Партнёр • основная" href="#mobile-partner">
-<p class="[word-break:break-word] flex-[1_0_0] font-medium h-[19px] leading-[22px] min-w-px not-italic relative text-[color:white] text-[length:16px] text-center" data-layer="457:1882">Стать партнёром</p>
-</a>
+</div></div>
 </div>
 </section>
 <section aria-label="Вместе делаем больше" style="height:614px" id="mobile-impact">
@@ -4714,9 +4750,9 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 </div>
 </section>
-<section aria-label="Подвал" style="height:712px" id="mobile-footer">
-<div class="content-stretch flex flex-col items-start relative size-full" data-layer="442:6059" data-name="Подвал">
-<div class="bg-[#fe7100] content-stretch flex flex-col gap-[8px] h-[712px] items-start pb-[49px] pt-[40px] px-[20px] relative shrink-0 w-full" data-layer="442:6060" data-name="Содержимое">
+<section aria-label="Подвал" id="mobile-footer">
+<div class="content-stretch flex flex-col items-start relative w-full" data-layer="442:6059" data-name="Подвал">
+<div class="bg-[#fe7100] content-stretch flex flex-col gap-[16px] items-start pb-[49px] pt-[40px] px-[20px] relative shrink-0 w-full" data-layer="442:6060" data-name="Содержимое">
 <div class="h-[24px] relative shrink-0 w-[196px]" data-layer="442:6061" data-name="Логотип">
 <div class="absolute h-[24px] left-0 top-0 w-[196px]" data-layer="442:6062" data-name="Иллюстрация">
 <div class="-translate-y-1/2 absolute contents left-0 right-0 top-[calc(50%+7px)]" data-layer="442:6063" data-name="Группа деталей 1">
@@ -4726,16 +4762,16 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 </div>
 </div>
-<div class="content-stretch flex flex-col h-[44px] items-start pt-[8px] relative shrink-0 w-[278px]" data-layer="442:6068" data-name="Блок / Благотворительный фонд помощи бездомным жи">
-<p class="[word-break:break-word] font-normal h-[36px] leading-[1.3] not-italic relative shrink-0 text-[color:white] text-[length:14px] w-[278px]" data-layer="442:6069">Благотворительный фонд помощи бездомным животным</p>
+<div class="content-stretch flex flex-col items-start pt-[8px] relative shrink-0 w-full" data-layer="442:6068" data-name="Блок / Благотворительный фонд помощи бездомным жи">
+<p class="[word-break:break-word] font-normal leading-[1.3] not-italic relative shrink-0 text-[color:white] w-full" data-layer="442:6069">Благотворительный фонд помощи бездомным животным</p>
 </div>
-<div class="content-stretch flex flex-col h-[72px] items-start pt-[16px] relative shrink-0 w-full" data-layer="442:6070" data-name="Блок / Контакты">
-<div class="[word-break:break-word] content-stretch flex flex-col font-medium gap-[12px] h-[56px] items-start not-italic relative shrink-0 text-[color:white] text-[length:18px] w-[350px]" data-layer="442:6071" data-name="Контакты">
-<p class="h-[22px] leading-[1.18] relative shrink-0 w-full" data-layer="442:6072">+7 (495) 147-46-85</p>
-<a class="h-[22px] leading-[1.2] relative shrink-0 w-full" data-layer="442:6073" href="mailto:info@foreverfund.ru">info@foreverfund.ru</a>
+<div class="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-layer="442:6070" data-name="Блок / Контакты">
+<div class="[word-break:break-word] content-stretch flex flex-col font-medium gap-[12px] items-start not-italic relative shrink-0 text-[color:white] w-full" data-layer="442:6071" data-name="Контакты">
+<a class="relative shrink-0 w-full" data-layer="442:6072" href="tel:+74951474685">+7 (495) 147-46-85</a>
+<a class="leading-[1.2] relative shrink-0 w-full" data-layer="442:6073" href="mailto:info@foreverfund.ru">info@foreverfund.ru</a>
 </div>
 </div>
-<div class="absolute content-stretch flex gap-[20px] h-[44px] items-start left-[262px] top-[146px] w-[108px]" data-layer="442:6074" data-name="Соцсети">
+<div class="relative content-stretch flex gap-[20px] items-start w-full" data-layer="442:6074" data-name="Соцсети">
 <a class="relative shrink-0 size-[44px]" data-layer="469:1892" data-name="Mobile / Соцсеть / VK" href="https://vk.ru/foreverfund" aria-label="ВКонтакте">
 <img alt="" class="absolute block inset-0 max-w-none size-full" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiB2aWV3Qm94PSIwIDAgNDQgNDQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJWSyI+CjxwYXRoIGlkPSJDb21iaW5lZC1TaGFwZSIgZD0iTTIyIDBDMzQuMTUwMyAwIDQ0IDkuODQ5NzQgNDQgMjJDNDQgMzQuMTUwMyAzNC4xNTAzIDQ0IDIyIDQ0QzkuODQ5NzQgNDQgMCAzNC4xNTAzIDAgMjJDMi41NzcwM2UtMDcgOS44NDk3NCA5Ljg0OTc0IDIuNTc3MmUtMDcgMjIgMFpNMjEuMDU5NiAxNi4wMDI5QzE5LjgyNTcgMTUuOTkwNyAxOC43ODIxIDE2LjAwNzYgMTguMTkwNCAxNi4yOTM5QzE3Ljc5NjcgMTYuNDg0NSAxNy40OTMxIDE2LjkxMDEgMTcuNjc4NyAxNi45MzQ2QzE3LjkwNzIgMTYuOTY0NyAxOC40MjM5IDE3LjA3MjkgMTguNjk4MiAxNy40NDI0QzE5LjA1MjYgMTcuOTIwNSAxOS4wNDEgMTguOTkzMiAxOS4wNDEgMTguOTkzMkMxOS4wNDI3IDE5LjAxODEgMTkuMjQxIDIxLjk1MDMgMTguNTY0NSAyMi4zMTU0QzE4LjA5ODggMjIuNTY3IDE3LjQ2MDEgMjIuMDUzIDE2LjA4NjkgMTkuNzAzMUMxNS4zOTA1IDE4LjUxMDkgMTQuODYyNSAxNy4xOTM4IDE0Ljg1MjUgMTcuMTY4OUMxNC44NTI1IDE3LjE2ODkgMTQuNzQ5OCAxNi45MTk5IDE0LjU2NjQgMTYuNzg2MUMxNC4zNDkxIDE2LjYyNzggMTQuMDQ3NiAxNi41NzYxIDE0LjAzNjEgMTYuNTc0MkwxMC43NSAxNi41OTU3QzEwLjc1IDE2LjU5NTcgMTAuMjU2MyAxNi42MDk0IDEwLjA3NTIgMTYuODIyM0M5LjkxNTkzIDE3LjAwODggMTAuMDU5NiAxNy4zOTM4IDEwLjA2MjUgMTcuNDAxNEMxMC4wNjI1IDE3LjQwMTQgMTIuNjM1MyAyMy4zNjUyIDE1LjU0ODggMjYuMzcxMUMxOC4yMDQyIDI5LjEwOTMgMjEuMjE2MiAyOC45NDc0IDIxLjI1MjkgMjguOTQ1M0gyMi42Mjc5QzIyLjYzMDcgMjguOTQ1IDIzLjA0NCAyOC44OTkzIDIzLjI1NTkgMjguNjczOEMyMy40NTA0IDI4LjQ2NjUgMjMuNDQzNCAyOC4wNzUyIDIzLjQ0MzQgMjguMDc1MkMyMy40NDMyIDI4LjA2NjIgMjMuNDE5NyAyNi4yNDc4IDI0LjI3MzQgMjUuOTc4NUMyNS4xMTcxIDI1LjcxMzMgMjYuMjAwOSAyNy43NDUxIDI3LjM1MDYgMjguNTI2NEMyOC4yMTA2IDI5LjExMTMgMjguODY1MyAyOC45OTA3IDI4Ljg3NzkgMjguOTg4M0wzMS45NTAyIDI4Ljk0NTNDMzEuOTUwMiAyOC45NDUzIDMzLjU1NjUgMjguODQ3MyAzMi43OTQ5IDI3LjU5NTdDMzIuNzMxNCAyNy40OTIgMzIuMzQ5MyAyNi42Njc5IDMwLjUxMTcgMjQuOTc3NUMyOC41ODQ4IDIzLjIwNjcgMjguODQzNSAyMy40OTM0IDMxLjE2MzEgMjAuNDI5N0MzMi41NzU5IDE4LjU2NDEgMzMuMTQwNSAxNy40MjQ1IDMyLjk2MzkgMTYuOTM3NUMzMi43OTY3IDE2LjQ3NDIgMzEuNzY2NSAxNi41OTQ2IDMxLjc1NjggMTYuNTk1N0wyOC4yOTg4IDE2LjYxNzJDMjguMjk4OCAxNi42MTcyIDI4LjA0MjYgMTYuNTgyOCAyNy44NTI1IDE2LjY5NTNDMjcuNjY4NiAxNi44MDQ3IDI3LjU0OCAxNy4wNTggMjcuNTQ1OSAxNy4wNjI1QzI3LjU0NTkgMTcuMDYyNSAyNi45OTk2IDE4LjUwNjIgMjYuMjY5NSAxOS43MzQ0QzI0LjcyOTggMjIuMzIzOSAyNC4xMTQ0IDIyLjQ2MTEgMjMuODYyMyAyMi4zMDA4QzIzLjI3NjIgMjEuOTI1MiAyMy40MjE5IDIwLjc5MzggMjMuNDIxOSAxOS45OTAyQzIzLjQyMTkgMTcuNDc5NCAyMy44MDY2IDE2LjQzMjkgMjIuNjczOCAxNi4xNjIxQzIyLjI5ODIgMTYuMDcxOSAyMi4wMjEyIDE2LjAxMyAyMS4wNTk2IDE2LjAwMjlaIiBmaWxsPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=">
 </a>
@@ -4743,54 +4779,54 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 <img alt="" class="absolute block inset-0 max-w-none size-full" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiB2aWV3Qm94PSIwIDAgNDQgNDQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJUZWxlZ3JhbSI+CjxwYXRoIGlkPSJDb21iaW5lZC1TaGFwZSIgZD0iTTIyIDBDMzQuMTUwMyAwIDQ0IDkuODQ5NzQgNDQgMjJDNDQgMzQuMTUwMyAzNC4xNTAzIDQ0IDIyIDQ0QzkuODQ5NzQgNDQgMCAzNC4xNTAzIDAgMjJDMi41NzcwM2UtMDcgOS44NDk3NCA5Ljg0OTc0IDIuNTc3MmUtMDcgMjIgMFpNMzIuOTE3IDE0Ljg0MDhDMzMuMjg3NiAxMy4zNjQ1IDMyLjM1MDcgMTIuNjk0MiAzMS4zNzk5IDEzLjEzMThMMTAuMTIwMSAyMS4yNzczQzguNjY5NTUgMjEuODU1NiA4LjY3ODQ0IDIyLjY1OTIgOS44NTY0NSAyMy4wMTc2TDE1LjMxMTUgMjQuNzFMMjcuOTQxNCAxNi43OTNDMjguNTM3NyAxNi40MzM3IDI5LjA4NDkgMTYuNjI2NCAyOC42MzU3IDE3LjAyMjVMMTguNDAyMyAyNi4xOTgyVjI2LjE5OTJMMTguMDI3MyAzMS43ODgxQzE4LjU3ODggMzEuNzg4IDE4LjgyMyAzMS41Mzc2IDE5LjEzMDkgMzEuMjQwMkwyMS43ODEyIDI4LjY3OTdMMjcuMjk2OSAzMi43Mjc1QzI4LjMxMTcgMzMuMjgzNyAyOS4wNDQxIDMyLjk5NTQgMjkuMjk2OSAzMS43OTFMMzIuOTE3IDE0Ljg0MDhaIiBmaWxsPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=">
 </a>
 </div>
-<div class="content-stretch flex flex-col h-[176px] items-start pt-[24px] relative shrink-0 w-full" data-layer="442:6077" data-name="Блок / Ссылки / Первый ряд">
-<div class="[word-break:break-word] content-stretch flex gap-[14px] h-[152px] items-start not-italic relative shrink-0 text-[color:white] w-[350px]" data-layer="442:6078" data-name="Ссылки / Первый ряд">
-<div class="content-stretch flex flex-col gap-[8px] h-[152px] items-start relative shrink-0 w-[168px]" data-layer="442:6079" data-name="О фонде">
-<p class="font-medium h-[22px] leading-[1.2] relative shrink-0 text-[length:18px] w-full" data-layer="442:6080">О фонде</p>
-<div class="content-stretch flex flex-col font-normal gap-[8px] h-[122px] items-start leading-[1.3] relative shrink-0 text-[length:14px] w-full" data-layer="442:6081" data-name="Ссылки">
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6082" href="https://foreverfund.ru/about">Команда</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6083" href="https://foreverfund.ru/news">Новости</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6084" href="https://foreverfund.ru/about">Отчётность</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6085" href="https://foreverfund.ru/faq">FAQ</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6086" href="https://foreverfund.ru/contacts">Контакты</a>
+<div class="content-stretch flex flex-col items-start pt-[24px] relative shrink-0 w-full" data-layer="442:6077" data-name="Блок / Ссылки / Первый ряд">
+<div class="[word-break:break-word] content-stretch flex gap-[14px] items-start not-italic relative shrink-0 text-[color:white] w-full" data-layer="442:6078" data-name="Ссылки / Первый ряд">
+<div class="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[168px]" data-layer="442:6079" data-name="О фонде">
+<p class="font-medium leading-[1.2] relative shrink-0 w-full" data-layer="442:6080">О фонде</p>
+<div class="content-stretch flex flex-col font-normal gap-[8px] items-start leading-[1.3] relative shrink-0 w-full" data-layer="442:6081" data-name="Ссылки">
+<a class="relative shrink-0 w-full" data-layer="442:6082" href="https://foreverfund.ru/about">Команда</a>
+<a class="relative shrink-0 w-full" data-layer="442:6083" href="https://foreverfund.ru/news">Новости</a>
+<a class="relative shrink-0 w-full" data-layer="442:6084" href="https://foreverfund.ru/about">Отчётность</a>
+<a class="relative shrink-0 w-full" data-layer="442:6085" href="https://foreverfund.ru/faq">FAQ</a>
+<a class="relative shrink-0 w-full" data-layer="442:6086" href="https://foreverfund.ru/contacts">Контакты</a>
 </div>
 </div>
-<div class="content-stretch flex flex-col gap-[8px] h-[126px] items-start relative shrink-0 w-[168px]" data-layer="442:6087" data-name="Программы">
-<p class="font-medium h-[22px] leading-[1.2] relative shrink-0 text-[length:18px] w-full" data-layer="442:6088">Программы</p>
-<div class="content-stretch flex flex-col font-normal gap-[8px] h-[96px] items-start leading-[1.3] relative shrink-0 text-[length:14px] w-full" data-layer="442:6089" data-name="Ссылки">
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6090" href="https://foreverfund.ru/shelters">Порадуй хвостатых!</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6091" href="https://foreverfund.ru/sterilization">Льготная стерилизация</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6092" href="https://foreverfund.ru/assistance">Не одни</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6093" href="https://foreverfund.ru/temporary-home">Временный дом</a>
-</div>
-</div>
-</div>
-</div>
-<div class="content-stretch flex flex-col h-[142px] items-start pt-[16px] relative shrink-0 w-full" data-layer="442:6094" data-name="Блок / Ссылки / Второй ряд">
-<div class="[word-break:break-word] content-stretch flex gap-[14px] h-[126px] items-start not-italic relative shrink-0 text-[color:white] w-[350px]" data-layer="442:6095" data-name="Ссылки / Второй ряд">
-<div class="content-stretch flex flex-col gap-[8px] h-[126px] items-start relative shrink-0 w-[168px]" data-layer="442:6096" data-name="Как помочь">
-<a class="font-medium h-[22px] leading-[1.2] relative shrink-0 text-[length:18px] w-full" data-layer="442:6097" href="#mobile-help">Как помочь</a>
-<div class="content-stretch flex flex-col font-normal gap-[8px] h-[96px] items-start leading-[1.3] relative shrink-0 text-[length:14px] w-full" data-layer="442:6098" data-name="Ссылки">
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6099" href="https://foreverfund.ru/donate">Пожертвовать</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6100" href="https://foreverfund.ru/contacts">Передать вещи</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6101" href="https://foreverfund.ru/contacts">Стать волонтёром</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6102" href="https://forms.yandex.ru/cloud/68d431b81f1eb51724c86802">Взять животное</a>
-</div>
-</div>
-<div class="content-stretch flex flex-col gap-[8px] h-[100px] items-start relative shrink-0 w-[168px]" data-layer="442:6103" data-name="Партнёрам">
-<p class="font-medium h-[22px] leading-[1.2] relative shrink-0 text-[length:18px] w-full" data-layer="442:6104">Партнёрам</p>
-<div class="content-stretch flex flex-col font-normal gap-[8px] h-[70px] items-start leading-[1.3] relative shrink-0 text-[length:14px] w-full" data-layer="442:6105" data-name="Ссылки">
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6106" href="#mobile-partner">Стать партнёром</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6107" href="#mobile-stories">Истории сотрудничества</a>
-<a class="h-[18px] relative shrink-0 w-full" data-layer="442:6108" href="#mobile-partner">Оставить заявку</a>
+<div class="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[168px]" data-layer="442:6087" data-name="Программы">
+<p class="font-medium leading-[1.2] relative shrink-0 w-full" data-layer="442:6088">Программы</p>
+<div class="content-stretch flex flex-col font-normal gap-[8px] items-start leading-[1.3] relative shrink-0 w-full" data-layer="442:6089" data-name="Ссылки">
+<a class="relative shrink-0 w-full" data-layer="442:6090" href="https://foreverfund.ru/shelters">Порадуй хвостатых!</a>
+<a class="relative shrink-0 w-full" data-layer="442:6091" href="https://foreverfund.ru/sterilization">Льготная стерилизация</a>
+<a class="relative shrink-0 w-full" data-layer="442:6092" href="https://foreverfund.ru/assistance">Не одни</a>
+<a class="relative shrink-0 w-full" data-layer="442:6093" href="https://foreverfund.ru/temporary-home">Временный дом</a>
 </div>
 </div>
 </div>
 </div>
-<div class="content-stretch flex flex-col h-[50px] items-start pt-[28px] relative shrink-0 w-full" data-layer="442:6109" data-name="Блок / Юридическая информация">
-<a class="[word-break:break-word] font-medium h-[22px] leading-[1.2] not-italic relative shrink-0 text-[color:white] text-[length:18px] w-[350px]" data-layer="442:6110" href="https://foreverfund.ru/contacts">Юридическая информация</a>
+<div class="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-layer="442:6094" data-name="Блок / Ссылки / Второй ряд">
+<div class="[word-break:break-word] content-stretch flex gap-[14px] items-start not-italic relative shrink-0 text-[color:white] w-full" data-layer="442:6095" data-name="Ссылки / Второй ряд">
+<div class="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[168px]" data-layer="442:6096" data-name="Как помочь">
+<a class="font-medium leading-[1.2] relative shrink-0 w-full" data-layer="442:6097" href="#mobile-help">Как помочь</a>
+<div class="content-stretch flex flex-col font-normal gap-[8px] items-start leading-[1.3] relative shrink-0 w-full" data-layer="442:6098" data-name="Ссылки">
+<a class="relative shrink-0 w-full" data-layer="442:6099" href="https://foreverfund.ru/donate">Пожертвовать</a>
+<a class="relative shrink-0 w-full" data-layer="442:6100" href="https://foreverfund.ru/contacts">Передать вещи</a>
+<a class="relative shrink-0 w-full" data-layer="442:6101" href="https://foreverfund.ru/contacts">Стать волонтёром</a>
+<a class="relative shrink-0 w-full" data-layer="442:6102" href="https://forms.yandex.ru/cloud/68d431b81f1eb51724c86802">Взять животное</a>
 </div>
-<div class="[word-break:break-word] font-normal leading-[1.3] not-italic relative shrink-0 text-[color:white] text-[length:14px] w-full" data-layer="442:6111">
+</div>
+<div class="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[168px]" data-layer="442:6103" data-name="Партнёрам">
+<p class="font-medium leading-[1.2] relative shrink-0 w-full" data-layer="442:6104">Партнёрам</p>
+<div class="content-stretch flex flex-col font-normal gap-[8px] items-start leading-[1.3] relative shrink-0 w-full" data-layer="442:6105" data-name="Ссылки">
+<a class="relative shrink-0 w-full" data-layer="442:6106" href="#mobile-partner">Стать партнёром</a>
+<a class="relative shrink-0 w-full" data-layer="442:6107" href="#mobile-stories">Истории сотрудничества</a>
+<a class="relative shrink-0 w-full" data-layer="442:6108" href="#mobile-partner">Оставить заявку</a>
+</div>
+</div>
+</div>
+</div>
+<div class="content-stretch flex flex-col items-start pt-[28px] relative shrink-0 w-full" data-layer="442:6109" data-name="Блок / Юридическая информация">
+<a class="[word-break:break-word] font-medium leading-[1.2] not-italic relative shrink-0 text-[color:white] w-full" data-layer="442:6110" href="https://foreverfund.ru/contacts">Юридическая информация</a>
+</div>
+<div class="[word-break:break-word] font-normal leading-[1.3] not-italic relative shrink-0 text-[color:white] w-full" data-layer="442:6111">
 <p class="mb-0">ИНН: 9723257614</p>
 <p class="mb-0">ОГРН: 1257700341172</p>
 <p class="mb-0">КПП: 772301001</p>
