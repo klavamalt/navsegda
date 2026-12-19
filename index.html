@@ -3047,23 +3047,18 @@ img {pointer-events:none}
 #mobile-news {background:#009458;padding-bottom:calc(16px / var(--mobile-scale,1))}
 #mobile-news + #mobile-footer {margin-block-start:0}
 
-#mobile-footer {
-  --tap-size:max(48px,calc(48px / var(--mobile-scale,1)));
-  --footer-text:max(18px,calc(18px / var(--mobile-scale,1)));
-  font-size:var(--footer-text);
-  line-height:1.4;
-}
-#mobile-footer a {display:flex;align-items:center;min-height:var(--tap-size)}
-#mobile-footer [data-name="Соцсети"] a {width:var(--tap-size);height:var(--tap-size)}
-#mobile-footer [data-name^="Ссылки /"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-#mobile-footer [data-name^="Ссылки /"] > div {width:100%;min-width:0}
-#mobile-footer .font-medium {font-size:max(20px,calc(20px / var(--mobile-scale,1)));line-height:1.25}
-#mobile-footer [data-name^="Ссылки /"] > div > :first-child {display:flex;align-items:center;min-height:var(--tap-size)}
-#mobile-footer [data-name="Ссылки"] a {padding-block:6px;line-height:1.35}
-#mobile-footer [data-layer="442:6111"] p + p {margin-top:6px}
-@media(max-width:360px) {
-  #mobile-footer [data-name^="Ссылки /"] {grid-template-columns:1fr}
-}
+#mobile-footer {font-size:14px;line-height:1.3}
+#mobile-footer [data-layer="442:6060"] {display:grid;grid-template-columns:1fr auto;gap:10px 0}
+#mobile-footer [data-layer="442:6060"] > * {grid-column:1/-1}
+#mobile-footer [data-layer="442:6068"] {width:278px}
+#mobile-footer [data-layer="442:6070"] {grid-column:1}
+#mobile-footer [data-layer="442:6074"] {grid-column:2;align-self:center;padding-top:16px}
+#mobile-footer .font-medium {font-size:18px;line-height:1.2}
+#mobile-footer [data-name="Контакты"] {gap:14px}
+#mobile-footer [data-name^="Ссылки /"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#mobile-footer [data-name^="Ссылки /"] > div {width:100%;min-width:0;gap:10px}
+#mobile-footer [data-name="Ссылки"] {gap:10px}
+#mobile-footer [data-name="Ссылки"] a::after {content:"";position:absolute;inset:-4px 0}
 
 #mobile-news [data-layer="442:6016"] {height:auto}
 #mobile-news [data-layer="442:6017"] {height:auto;padding-bottom:46px}
@@ -4961,8 +4956,41 @@ function fitLayout() {
   if (width >= 900 && dialog.open) dialog.close();
 }
 const mobileIntro = document.querySelector('#mobile-intro');
+const dogSvg = mobileIntro.querySelector('[data-layer="442:5695"] svg');
+const dogBack = document.createElementNS(dogSvg.namespaceURI, 'path');
+dogBack.setAttribute('fill', '#C1C0C1');
+dogSvg.prepend(dogBack);
+
+function extendDogBack() {
+  const frame = mobileIntro.getBoundingClientRect();
+  const matrix = dogSvg.getScreenCTM();
+  if (!matrix || !frame.height) return;
+  const inverse = matrix.inverse();
+  const point = (x, y) => {
+    const local = new DOMPoint(x, y).matrixTransform(inverse);
+    return local.x.toFixed(2) + ' ' + local.y.toFixed(2);
+  };
+  const neck = new DOMPoint(195.754, 224.086).matrixTransform(matrix);
+  const bottom = new DOMPoint(279.179, 349.825).matrixTransform(matrix);
+  const edge = frame.right;
+  const reach = edge - neck.x;
+  const tip = frame.top + frame.height * .08;
+  const bend = tip + (neck.y - tip) * .57;
+  dogBack.setAttribute('d', [
+    'M195.754 224.086',
+    'C' + point(neck.x + reach * .5, neck.y - reach * .34),
+    point(edge - frame.width * .05, bend + reach * .35), point(edge - frame.width * .04, bend),
+    'Q' + point(edge - frame.width * .015, tip + 12), point(edge - 2, tip),
+    'Q' + point(edge, tip - 3), point(edge + 3, tip),
+    'L' + point(Math.max(edge + 5, bottom.x), bottom.y), 'L250 312Z'
+  ].join(' '));
+}
+
 new ResizeObserver(([entry]) => {
-  if (entry.contentRect.height) mobileIntro.style.setProperty('--intro-scale', Math.min(1, entry.contentRect.height / 844));
+  if (entry.contentRect.height) {
+    mobileIntro.style.setProperty('--intro-scale', Math.min(1, entry.contentRect.height / 844));
+    extendDogBack();
+  }
 }).observe(mobileIntro);
 fitLayout();
 window.addEventListener('resize', fitLayout);
