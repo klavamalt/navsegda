@@ -2962,18 +2962,24 @@ img {pointer-events:none}
 #desktop-intro [data-layer="442:4968"] {height:195px}
 #desktop-intro [data-layer="442:4967"] {height:auto}
 
-#mobile-intro [data-layer="442:5691"] {height:auto;gap:16px;padding-block:16px 0}
-#mobile-intro [data-layer="442:5692"],#mobile-intro [role="heading"],#mobile-intro [data-layer="442:5694"] {height:auto;width:100%}
-#mobile-intro [role="heading"] {font-size:58px}
+#mobile-intro {height:min(844px,calc(100svh / var(--mobile-scale,1) - 76px - 16px / var(--mobile-scale,1)))}
+#mobile-intro [data-layer="442:5691"] {padding-block:18px 16px;isolation:isolate}
+#mobile-intro [data-layer="442:5692"],#mobile-intro [role="heading"],#mobile-intro [data-layer="442:5694"] {height:auto}
+.mobile-intro-art {position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.mobile-intro-scene {position:absolute;left:50%;top:50%;width:390px;height:844px;transform:translate(-50%,-50%) scale(var(--intro-scale,1))}
 #mobile-intro a {align-items:center;padding-block:0;min-height:calc(48px / var(--mobile-scale,1))}
 #mobile-intro a p {height:auto}
-.mobile-intro-art {align-self:center;position:relative;width:390px;height:clamp(180px,32svh,300px);overflow:clip;pointer-events:none}
-.mobile-intro-scene {position:absolute;top:-316px;width:390px;height:844px}
-@media (orientation:landscape) and (max-height:500px) {
-  #mobile-intro [data-layer="442:5691"] {display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:start;padding-top:8px;gap:12px}
-  .mobile-intro-art {grid-column:1/-1;justify-self:center}
-  #mobile-intro [role="heading"] {font-size:36px}
+@media (min-aspect-ratio: 10/21) and (orientation:portrait) {
+  #mobile-intro [role="heading"] {font-size:58px;width:100%}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  #mobile-intro [data-layer="442:5694"] {font-size:14px;line-height:1.2;width:100%}
+  #mobile-intro [data-layer="442:5692"] {gap:4px}
+
+  #mobile-intro [role="heading"] {font-size:30px;width:100%}
   #mobile-intro [role="heading"] p {display:inline}
+  #mobile-intro [data-layer="442:5691"] {padding-block:6px}
+  .mobile-intro-scene {left:82%}
 }
 
 .application,.subscription {position:relative;flex:none}
@@ -4143,9 +4149,6 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 <p class="font-normal h-[66px] leading-[1.35] relative shrink-0 text-[color:#222127] text-[length:16px] w-[329px]" data-layer="442:5694">Помогать животным может любой бизнес. Подберём формат сотрудничества под ваши возможности</p>
 </div>
-<a class="bg-[#009458] content-stretch flex h-[48px] items-start pb-[14px] pt-[15px] px-[12px] relative rounded-[14px] shrink-0 w-full" data-layer="448:1606" data-name="Mobile / Кнопка / Партнёр • основная" href="#mobile-partner">
-<p class="[word-break:break-word] flex-[1_0_0] font-medium h-[19px] leading-[22px] min-w-px not-italic relative text-[color:white] text-[length:16px] text-center" data-layer="457:1882">Стать партнёром</p>
-</a>
 <div class="mobile-intro-art" aria-hidden="true"><div class="mobile-intro-scene">
 <div class="absolute flex h-[444.691px] items-center justify-center left-[108px] top-[145.51px] w-[410.528px]" data-layer="442:5695">
 <div class="flex-none rotate-[-26.96deg]">
@@ -4232,6 +4235,9 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 </div>
 </div></div>
+<a class="bg-[#009458] content-stretch flex h-[48px] items-start pb-[14px] pt-[15px] px-[12px] relative rounded-[14px] shrink-0 w-full" data-layer="448:1606" data-name="Mobile / Кнопка / Партнёр • основная" href="#mobile-partner">
+<p class="[word-break:break-word] flex-[1_0_0] font-medium h-[19px] leading-[22px] min-w-px not-italic relative text-[color:white] text-[length:16px] text-center" data-layer="457:1882">Стать партнёром</p>
+</a>
 </div>
 </section>
 <section aria-label="Вместе делаем больше" style="height:614px" id="mobile-impact">
@@ -4956,6 +4962,10 @@ function fitLayout() {
   document.body.style.setProperty('--mobile-scale', Math.min(width / 390, 1.45));
   if (width >= 900 && dialog.open) dialog.close();
 }
+const mobileIntro = document.querySelector('#mobile-intro');
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.height) mobileIntro.style.setProperty('--intro-scale', Math.min(1, entry.contentRect.height / 844));
+}).observe(mobileIntro);
 fitLayout();
 window.addEventListener('resize', fitLayout);
 document.querySelector('#menu-open').addEventListener('click', () => dialog.showModal());
