@@ -3138,6 +3138,35 @@ form [role="status"] {background:white;color:#222127;padding:8px 12px;border-rad
   .cat-outline {clip-path:inset(0 0 calc(100% - var(--cat-edge,100%)) 0)}
   .cat-color {visibility:visible;clip-path:inset(var(--cat-edge,100%) 0 0 0)}
 }
+
+:root {
+  --cursor-paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%23fe7100' stroke='%23462c22' stroke-width='1' transform='rotate(-22 14 14)'%3E%3Cellipse cx='5.5' cy='11' rx='2.8' ry='3.7'/%3E%3Cellipse cx='10.7' cy='6.8' rx='2.8' ry='4'/%3E%3Cellipse cx='17.1' cy='6.8' rx='2.8' ry='4'/%3E%3Cellipse cx='22.5' cy='11.3' rx='2.8' ry='3.7'/%3E%3Cpath d='M5.8 21c0-2.6 2.8-4.6 4.6-7 2-2.7 5.2-2.8 7.2 0 1.8 2.4 4.6 4.4 4.6 7 0 4.7-4.8 3.7-8.2 2.8-3.5.9-8.2 1.9-8.2-2.8Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (hover:hover) and (pointer:fine) {
+  body,dialog {cursor:var(--cursor-paw) 6 6,auto}
+  a,button:not(:disabled),select,input[type="checkbox"],.consent,.cursor-pointer {cursor:var(--cursor-paw) 6 6,pointer}
+  input:not([type=checkbox]),textarea {cursor:text}
+}
+.winter-effects {position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;user-select:none}
+.snow-dot,.cursor-print {position:absolute;pointer-events:none}
+.snow-dot {
+  top:-8px;left:var(--x);width:var(--size);height:var(--size);
+  background:#fff;border-radius:50%;opacity:var(--alpha);
+  box-shadow:0 0 2px #76949988;
+  animation:snowfall var(--duration) linear var(--phase) infinite;
+}
+@keyframes snowfall {
+  0% {transform:translate3d(0,0,0)}
+  50% {transform:translate3d(var(--drift),51vh,0)}
+  100% {transform:translate3d(0,103vh,0)}
+}
+.cursor-print {
+  width:13px;height:13px;background:var(--cursor-paw) center / contain no-repeat;
+  animation:print-fades .58s ease-out forwards;
+}
+@keyframes print-fades {from {opacity:.72} to {opacity:0}}
+@media (max-width:600px) {.snow-dot:nth-child(n+17) {display:none}}
+@media (prefers-reduced-motion:reduce) {.winter-effects {display:none}.snow-dot,.cursor-print {animation:none}}
 </style>
 
 </head>
@@ -4651,4 +4680,47 @@ window.addEventListener('scroll', scheduleCatFills, {passive:true});
 window.addEventListener('resize', scheduleCatFills);
 catMotion.addEventListener('change', scheduleCatFills);
 drawCatFills();
+
+const winterLayer = document.createElement('div');
+winterLayer.className = 'winter-effects';
+winterLayer.setAttribute('aria-hidden', 'true');
+document.body.append(winterLayer);
+for (let i = 0; i < 36; i++) {
+  const flake = document.createElement('i');
+  flake.className = 'snow-dot';
+  const duration = 7 + Math.random() * 6;
+  flake.style.setProperty('--x', (i + Math.random()) * 100 / 36 + '%');
+  flake.style.setProperty('--size', 2 + Math.random() * 3 + 'px');
+  flake.style.setProperty('--alpha', .45 + Math.random() * .35);
+  flake.style.setProperty('--duration', duration + 's');
+  flake.style.setProperty('--phase', -Math.random() * duration + 's');
+  flake.style.setProperty('--drift', (Math.random() - .5) * 64 + 'px');
+  winterLayer.append(flake);
+}
+
+const tracksEnabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+let lastStep = null;
+let side = 1;
+window.addEventListener('pointermove', event => {
+  if (!tracksEnabled.matches || event.pointerType !== 'mouse' ||
+      event.target.closest('input,textarea,select,dialog')) {
+    lastStep = null;
+    return;
+  }
+  const { clientX:x, clientY:y } = event;
+  if (lastStep) {
+    const dx = x - lastStep.x, dy = y - lastStep.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 24 || event.timeStamp - lastStep.time < 32) return;
+    const print = document.createElement('i');
+    print.className = 'cursor-print';
+    print.style.left = x - 12 * dx / distance - side * 5 * dy / distance - 6 + 'px';
+    print.style.top = y - 12 * dy / distance + side * 5 * dx / distance - 6 + 'px';
+    print.style.transform = 'rotate(' + (Math.atan2(dy, dx) + Math.PI / 2 + .38) + 'rad)';
+    winterLayer.append(print);
+    setTimeout(() => print.remove(), 620);
+    side *= -1;
+  }
+  lastStep = {x, y, time:event.timeStamp};
+}, {passive:true});
 </script></body></html>
