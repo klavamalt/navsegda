@@ -2964,6 +2964,12 @@ img {pointer-events:none}
 [data-layer="442:4902"] {column-gap:105px}
 [data-layer="442:4913"] {width:676px}
 [data-layer="442:4914"] {width:655px;column-gap:34px}
+@media (hover:hover) {
+  [data-layer="442:4914"] > a:hover {color:#009458;filter:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-layer="442:4914"] > a {transition:color .18s ease}
+}
 #desktop-intro [data-layer="442:4968"] {height:195px}
 #desktop-intro [data-layer="442:4967"] {height:auto}
 
