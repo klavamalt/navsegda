@@ -3331,6 +3331,9 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
   --art-left:-6px;--art-top:3px;background:#fe7100;
 }
 @media (min-width: 1600px) {
+  .desktop [data-story="altanova"]::before {
+    transform: scale(.9) var(--orientation);
+  }
   .desktop [data-story="barber"]::before {
     transform-origin: left center;
     transform: scale(.88);
@@ -5104,14 +5107,14 @@ for (const layout of document.querySelectorAll('main .layout')) {
 }
 const partnerStories = [
   {
-    id: 'altanova',
-    title: 'Компания «Ал’танова»',
-    copy: 'Торговые центры превратили часть своего пространства в пункты помощи животным. Теперь каждый посетитель может оставить корм или средства ухода во время покупок'
-  },
-  {
     id: 'barber',
     title: '«БарберЗоо»',
     copy: 'Груминг салон разместил ящик для пожертвований, благодаря которому владельцы домашних питомцев могут помочь бездомным животным прямо во время визита'
+  },
+  {
+    id: 'altanova',
+    title: 'Компания «Ал’танова»',
+    copy: 'Торговые центры превратили часть своего пространства в пункты помощи животным. Теперь каждый посетитель может оставить корм или средства ухода во время покупок'
   }
 ];
 for (const section of document.querySelectorAll('#desktop-stories, #mobile-stories')) {
