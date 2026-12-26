@@ -5074,16 +5074,38 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
   document.querySelectorAll('form input, form textarea, form select').forEach(field => {
     field.classList.add('ym-disable-keys');
   });
-  const ym = window.ym = window.ym || function () {
-    (ym.a = ym.a || []).push(arguments);
+  const debug = new URLSearchParams(location.search).get('partner_debug') === '1';
+  const report = message => {
+    if (!debug) return;
+    let panel = document.getElementById('partner-diagnostics');
+    if (!panel) {
+      panel = document.createElement('aside');
+      panel.id = 'partner-diagnostics';
+      panel.style.cssText = 'position:fixed;bottom:4px;left:4px;z-index:2147483647;background:#fff;color:#111;font:14px monospace;padding:10px;pointer-events:none;max-width:95vw';
+      document.body.appendChild(panel);
+    }
+    const line = document.createElement('div');
+    line.textContent = message;
+    panel.appendChild(line);
   };
-  ym.l = ym.l || Date.now();
+  report('Метрика ' + id + ' · загрузка');
+  window.ym = window.ym || function () {
+    (window.ym.a = window.ym.a || []).push(arguments);
+  };
+  window.ym.l = window.ym.l || Date.now();
   const tag = document.createElement('script');
   tag.async = true;
   tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+  tag.onload = () => report('Скрипт загружен');
+  tag.onerror = () => report('Ошибка загрузки скрипта Яндекса');
   document.head.appendChild(tag);
-  ym(id, 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
-  const goal = name => ym(id, 'reachGoal', name);
+  window.ym(id, 'init', {url:location.href, referrer:document.referrer, clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
+  if (debug) window.ym(id, 'getClientID', () => report('Счётчик инициализирован'));
+  const goal = name => {
+    report('Вызов ' + name);
+    if (debug) window.ym(id, 'reachGoal', name, {}, () => report('Обработано ' + name));
+    else window.ym(id, 'reachGoal', name);
+  };
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href="#desktop-application"],a[href="#mobile-application"]');
     if (link && /стать\s+партн[её]ром/i.test(link.textContent)) goal('partner_cta_click');
