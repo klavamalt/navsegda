@@ -4189,7 +4189,7 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 </div>
 <div class="[word-break:break-word] absolute content-stretch flex flex-col font-medium gap-[6px] items-start leading-[24px] left-[1189px] not-italic text-[color:white] text-[length:20px] top-[58px] w-[190px]" data-layer="I442:5642;473:1966" data-name="Заголовок и описание">
-<p class="h-[24px] relative shrink-0 w-full" data-layer="I442:5642;473:1967">+7 (495) 147-46-85</p>
+<a href="tel:+74951474685" class="h-[24px] relative shrink-0 w-full" data-layer="I442:5642;473:1967">+7 (495) 147-46-85</a>
 <a class="h-[24px] relative shrink-0 w-full" data-layer="I442:5642;473:1968" href="mailto:info@foreverfund.ru">info@foreverfund.ru</a>
 </div>
 <div class="absolute h-[44px] left-[1065px] top-[60px] w-[104px]" data-layer="I442:5642;473:1969" data-name="Соцсети">
@@ -5066,6 +5066,48 @@ html {scroll-padding-top:calc(min(6.38889vw,128.8px) + 8px)}
 </div>
 </dialog>
 
+<script>
+(() => {
+  const id = 115667751;
+  if (document.documentElement.dataset.partnerCounter) return;
+  document.documentElement.dataset.partnerCounter = String(id);
+  document.querySelectorAll('form input, form textarea, form select').forEach(field => {
+    field.classList.add('ym-disable-keys');
+  });
+  const ym = window.ym = window.ym || function () {
+    (ym.a = ym.a || []).push(arguments);
+  };
+  ym.l = ym.l || Date.now();
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+  document.head.appendChild(tag);
+  ym(id, 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
+  const goal = name => ym(id, 'reachGoal', name);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href="#desktop-application"],a[href="#mobile-application"]');
+    if (link && /стать\s+партн[её]ром/i.test(link.textContent)) goal('partner_cta_click');
+  }, true);
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.25)) {
+      observer.disconnect();
+      goal('partner_form_view');
+    }
+  }, {threshold:0.25}) : null;
+  document.querySelectorAll('form.application').forEach(form => {
+    observer?.observe(form.querySelector('h2') || form);
+    let started = false;
+    form.addEventListener('input', event => {
+      if (started || !event.target.matches('input:not([type="checkbox"]),textarea,select')) return;
+      started = true;
+      goal('partner_form_start');
+    });
+    form.addEventListener('reset', () => { started = false; });
+    // Native validation has passed. The visitor still needs to send the email.
+    form.addEventListener('submit', () => goal('partner_form_mailto'));
+  });
+})();
+</script>
 <script>const dialog = document.querySelector('dialog');
 function fitLayout() {
   const width = document.documentElement.clientWidth;
